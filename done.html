@@ -241,10 +241,10 @@
             height: 0;
             top: 50%;
             border-top: 3px solid #fff;
-            box-shadow: 0 0 20px 2px #0ff, 0 0 40px 4px #0f0;
+            box-shadow: 0 0 20px 2px  white;
             background: transparent;
             transform: translateY(-50%);
-            animation: cut-reveal 1.2s cubic-bezier(.77,0,.18,1) forwards;
+            animation: cut-reveal 5s cubic-bezier(.77,0,.18,1) forwards;
         }
         .cut-mask .cover-top,
         .cut-mask .cover-bottom {
@@ -300,8 +300,45 @@
     <br>
     <br>
     <button class="dc" type="button" onclick="defunction()">Download Reward (Mac)</button>
-    <script>
-        // Matrix Rain Effect
+    <script Background="rgb(333)">
+
+        // Matrix Rain Effect - make it more subtle
+        (function(){
+            const origFillRect = CanvasRenderingContext2D.prototype.fillRect;
+            const origFillText = CanvasRenderingContext2D.prototype.fillText;
+            const origSetInterval = window.setInterval;
+
+            // Make the background "fade" stronger so trails disappear faster
+            CanvasRenderingContext2D.prototype.fillRect = function(x, y, w, h) {
+                if (typeof this.fillStyle === 'string' && this.fillStyle.indexOf('rgba(0, 0, 0, 0.') !== -1) {
+                    this.save();
+                    this.fillStyle = 'rgba(0, 0, 0, 0.08)'; // stronger fade (higher alpha)
+                    origFillRect.call(this, x, y, w, h);
+                    this.restore();
+                    return;
+                }
+                return origFillRect.call(this, x, y, w, h);
+            };
+
+            // Soften character color and lower alpha for subtler glyphs
+            CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
+                this.save();
+                if (typeof this.fillStyle === 'string' && this.fillStyle.indexOf('#0F0') !== -1) {
+                    this.fillStyle = 'rgba(120, 255, 170, 0.55)'; // softer green with transparency
+                }
+                this.globalAlpha = (this.globalAlpha || 1) * 0.7; // overall reduce intensity
+                origFillText.call(this, text, x, y, maxWidth);
+                this.restore();
+            };
+
+            // Slow down the draw loop a bit to reduce visual intensity
+            window.setInterval = function(fn, delay) {
+                if (fn && fn.name === 'draw' && delay === 35) {
+                    return origSetInterval(fn, 60); // slower refresh
+                }
+                return origSetInterval(fn, delay);
+            };
+        })();
         const canvas = document.getElementById('matrix-canvas');
         const ctx = canvas.getContext('2d');
 
@@ -356,6 +393,7 @@
             document.body.removeChild(link);
             window.location.href = "/instructions.html";
         }
+        
     </script>
 </body>
 </html>
