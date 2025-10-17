@@ -22,7 +22,7 @@ h1 {
 }
 
 
-/*for button*/
+/*for button (Koen put this here)*/
 
 .button-group {
   display: flex;
@@ -62,19 +62,21 @@ input[type="text"], input[type="password"] {
 input:hover, input:focus {
     outline: none;
     border: 2px solid transparent;
-    border: 2px solid transparent;
-    background-image: linear-gradient(90deg, #3b82f6 0%, #a3ffa3 50%, #3b82f6 100%);
-    background-size: 200% 100%;
-    transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 5px;
+    background-color: rgb(51, 51, 51);
+    color: #ffffff;
+    caret-color: #ffffff;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    background-size: auto, 200% 100%;
+    background-position: center, 0% 50%;
+    animation: gradientMove 5s linear infinite;
     background-size: 200% 100%;
     animation: gradientMove 5s linear infinite;
     background-origin: border-box;
-    background-clip: border-box;
+    background-clip: padding-box;
     transition: border-color 0.3s, box-shadow 0.3s, background 0.5s;
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
-    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
-    
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
 }
 
 .container {
@@ -152,5 +154,18 @@ button:hover::after {
   text-align: center;
   color: #1f2937;
   margin-top: 0.5rem;
+}
+
+/* define the gradient animation used by inputs */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
