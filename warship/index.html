@@ -1297,7 +1297,7 @@ const SHIPS = [
 ];
 
 // 15 Archipelago Islands across 6400 x 4400
-const islands = [
+let islands = [
   { x: 950, y: 750, r: 175 },
   { x: 1950, y: 600, r: 225 },
   { x: 3100, y: 800, r: 210 },
@@ -6934,8 +6934,8 @@ function updateHUD() {
   if (badge) {
     if (net.role === 'join') {
       const age = Math.round(performance.now() - net.lastSnapAt);
-      badge.textContent = `${tr('link')} ${net.room || ''} · ${age}ms`;
-      badge.style.color = age > 1000 ? '#f87171' : '#4ade80';
+      badge.textContent = `${tr('link')} ${net.room || ''} · ${age}ms · t${(simTime / 1000).toFixed(0)}s${net.lastErr ? ' · ERR' : ''}`;
+      badge.style.color = (age > 1000 || net.lastErr) ? '#f87171' : '#4ade80';
     } else if (net.role === 'host') {
       const age = net.lastInputMsg ? Math.round(performance.now() - net.lastInputMsg) : -1;
       badge.textContent = `${tr('link')} ${net.room || ''} · ${age >= 0 ? age + 'ms' : '—'}`;
@@ -7587,6 +7587,14 @@ function loop(timestamp) {
     net.deployEdge = false;
   }
 }
+setInterval(() => {
+  if (!document.hidden || net.role !== 'host' || gameState !== 'playing') return;
+  const now = performance.now();
+  const steps = Math.min(12, Math.max(1, Math.round((now - lastFrame) / STEP_MS)));
+  for (let i = 0; i < steps && gameState === 'playing'; i++) update();
+  lastFrame = now;
+  if (now - net.lastState > 50) { net.lastState = now; mpSend({ type: 'state', snap: makeSnapshot() }); }
+}, 50);
 let net = { ws: null, role: null, room: null, myId: null, remoteId: null, mode: 'coop', remoteInput: null, lastState: 0, lastInput: 0, deployEdge: false, snapPrev: null, snapCurr: null, snapPrevAt: 0, snapCurrAt: 0, lastSnapAt: 0, lastInputMsg: 0, pred: null };
 function mpStatus(text, cls) {
   const n = el('mp-status');
@@ -7658,7 +7666,7 @@ function mpMessage(m) {
     document.body.classList.remove('menu-open');
     mpStatus(tr('inGameJoiner'), 'ok');
   } else if (m.type === 'state') {
-    if (net.role === 'join') applySnapshot(m.snap);
+    if (net.role === 'join') { try { applySnapshot(m.snap); net.lastErr = null; } catch (err) { net.lastErr = String(err && err.message || err); } }
   } else if (m.type === 'input') {
     if (net.role === 'host') { net.remoteInput = m.input; net.lastInputMsg = performance.now(); }
   } else if (m.type === 'joinerLeft') {
@@ -7673,13 +7681,16 @@ function mpMessage(m) {
 function makeSnapshot() {
   return {
     t: simTime, mode: currentMode, gameState, score, totalKills, wave, commandIntegrity, controlScore, extractedCount, reason: missionResultReason, remoteId: net.remoteId,
-    units: units.map(u => ({ id: u.id, specIdx: u.specIdx, team: u.team, isPlayer: u.isPlayer, remote: u.remote, x: u.x, y: u.y, vx: u.vx, vy: u.vy, angle: u.angle, speed: u.speed, hp: u.hp, maxHp: u.maxHp, submerged: u.submerged, spotted: u.spotted, visibleTo: u.visibleTo, fireUntil: u.fireUntil, fireStacks: u.fireStacks, floodUntil: u.floodUntil, hitFlashUntil: u.hitFlashUntil, lastBloom: u.lastBloom, lastTorp: u.lastTorp, lastVls: u.lastVls, turretAngles: u.turretStates.map(s => s.angle), cramAngles: u.cramStates.map(s => s.angle), heli: u.heli ? { x: u.heli.x, y: u.heli.y, angle: u.heli.angle, rotor: u.heli.rotor } : null, msg: u.ai.message })),
+    units: units.map(u => ({ id: u.id, specIdx: u.specIdx, team: u.team, isPlayer: u.isPlayer, remote: u.remote, x: u.x, y: u.y, vx: u.vx, vy: u.vy, angle: u.angle, speed: u.speed, hp: u.hp, maxHp: u.maxHp, submerged: u.submerged, spotted: u.spotted, visibleTo: u.visibleTo, fireUntil: u.fireUntil, fireStacks: u.fireStacks, floodUntil: u.floodUntil, hitFlashUntil: u.hitFlashUntil, lastBloom: u.lastBloom, lastTorp: u.lastTorp, lastVls: u.lastVls, extracted: u.extracted, turretAngles: u.turretStates.map(s => s.angle), cramAngles: u.cramStates.map(s => s.angle), heli: u.heli ? { x: u.heli.x, y: u.heli.y, angle: u.heli.angle, rotor: u.heli.rotor } : null, msg: u.ai.message })),
     projectiles: projectiles.map(p => ({ x: p.x, y: p.y, vx: p.vx, vy: p.vy, type: p.type, team: p.team, shellType: p.shellType, angle: p.angle })),
     ground: groundUnits.map(g => ({ x: g.x, y: g.y, angle: g.angle, team: g.team, hp: g.hp, maxHp: g.maxHp })),
     buildings: buildings.map(b => ({ x: b.x, y: b.y, owner: b.owner, progress: b.progress, islandIdx: b.islandIdx })),
     aircraft: aircraft.map(a => ({ x: a.x, y: a.y, angle: a.angle, team: a.team, kind: a.kind })),
     explosions: explosions.map(e => ({ x: e.x, y: e.y, age: e.age, maxAge: e.maxAge, size: e.size })),
-    flashes: flashes.map(f => ({ x: f.x, y: f.y, angle: f.angle, age: f.age, maxAge: f.maxAge, size: f.size }))
+    flashes: flashes.map(f => ({ x: f.x, y: f.y, angle: f.angle, age: f.age, maxAge: f.maxAge, size: f.size })),
+    islands: islands.map(i => ({ x: i.x, y: i.y, r: i.r, obstacles: i.obstacles || [] })),
+    raidCaches: raidCaches.map(c => ({ ...c })),
+    zoneControl: zoneControl.map(z => ({ ...z }))
   };
 }
 function applySnapshot(s) {
@@ -7710,6 +7721,9 @@ function applySnapshot(s) {
   aircraft = s.aircraft.map(a => ({ ...a }));
   explosions = s.explosions.map(e => ({ ...e }));
   flashes = s.flashes.map(f => ({ ...f }));
+  if (s.islands) islands = s.islands.map(i => ({ ...i, obstacles: (i.obstacles || []).map(o => ({ ...o })) }));
+  if (s.raidCaches) raidCaches = s.raidCaches.map(c => ({ ...c }));
+  if (s.zoneControl) zoneControl = s.zoneControl.map(z => ({ ...z }));
   joinerFrame(false);
   if (gameState === 'ended') showBattleEndOverlay(/captured|eliminated|repelled|reached|Control points/i.test(s.reason || ''), s.reason);
   else if (gameState !== 'playing') mpStatus(tr('waitingDeploy'), 'ok');
