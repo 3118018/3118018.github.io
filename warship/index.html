@@ -778,29 +778,29 @@
 
       <div id="panel-ai" class="menu-panel">
         <div class="menu-card">
-          <h2>AI command council</h2>
-          <div class="ai-note">
+          <h2 data-i18n="aiTitle">AI command council</h2>
+          <div class="ai-note" data-i18n="aiNote">
             Local tactical AI is always active and needs no API key. Cloud commanders are optional: they issue fleet-level advice every few seconds, while local AI executes safely.
             Browser-direct keys stay in memory only and are never saved. Some providers block browser CORS; the included local proxy is the reliable option.
           </div>
           <div class="form-row" style="margin-top:0;margin-bottom:14px">
             <div class="field">
-              <label for="ai-connection">Connection</label>
+              <label for="ai-connection" data-i18n="aiConnection">Connection</label>
               <select id="ai-connection" onchange="setAIConnection(this.value)">
-                <option value="local">Local tactical AI only</option>
-                <option value="proxy">Local proxy (recommended)</option>
-                <option value="direct">Browser direct</option>
+                <option value="local" data-i18n="aiLocal">Local tactical AI only</option>
+                <option value="proxy" data-i18n="aiProxy">Local proxy (recommended)</option>
+                <option value="direct" data-i18n="aiDirect">Browser direct</option>
               </select>
             </div>
             <div class="field">
-              <label for="proxy-url">Proxy URL</label>
+              <label for="proxy-url" data-i18n="proxyUrl">Proxy URL</label>
               <input id="proxy-url" value="http://127.0.0.1:8787" onchange="setProxyUrl(this.value)" />
             </div>
           </div>
           <div id="provider-grid" class="provider-grid"></div>
           <div class="menu-actions">
-            <button class="secondary-btn" onclick="testAllProviders()">Test enabled commanders</button>
-            <button class="secondary-btn" onclick="clearAIKeys()">Clear session keys</button>
+            <button class="secondary-btn" onclick="testAllProviders()" data-i18n="aiTest">Test enabled commanders</button>
+            <button class="secondary-btn" onclick="clearAIKeys()" data-i18n="aiClear">Clear session keys</button>
           </div>
         </div>
       </div>
@@ -810,7 +810,7 @@
           <h2 data-i18n="mpTitle">Multiplayer</h2>
           <div class="ai-note"><span data-i18n="mpNote">Host runs the simulation; a friend joins with the room code and controls a second flagship. Co-op vs AI, or versus. Start the relay first:</span> <code>npm install &amp;&amp; npm run multiplayer</code>.</div>
           <div class="form-row" style="margin-top:0">
-            <div class="field"><label for="mp-url" data-i18n="relayUrl">Relay URL</label><input id="mp-url" value="ws://127.0.0.1:8788"></div>
+            <div class="field"><label for="mp-url" data-i18n="relayUrl">Relay URL</label><input id="mp-url" value="ws://127.0.0.1:8789"></div>
             <div class="field"><label for="mp-mode" data-i18n="mpMode">Mode</label><select id="mp-mode"><option value="coop" data-i18n="coop">Co-op vs AI</option><option value="versus" data-i18n="versus">Versus</option></select></div>
           </div>
           <div class="menu-actions">
@@ -826,30 +826,30 @@
 
       <div id="panel-controls" class="menu-panel">
         <div class="menu-card">
-          <h2>Bridge controls</h2>
+          <h2 data-i18n="ctlTitle">Bridge controls</h2>
           <div class="controls-grid">
-            <div class="control-row"><span class="control-key">W / S</span><span class="control-desc">Throttle ahead / astern</span></div>
-            <div class="control-row"><span class="control-key">A / D</span><span class="control-desc">Rudder port / starboard</span></div>
-            <div class="control-row"><span class="control-key">Shift</span><span class="control-desc">Engine boost</span></div>
-            <div class="control-row"><span class="control-key">LMB</span><span class="control-desc">Fire guns / helicopter</span></div>
-            <div class="control-row"><span class="control-key">Space</span><span class="control-desc">Torpedoes (aim at cursor / lock)</span></div>
-            <div class="control-row"><span class="control-key">Wheel</span><span class="control-desc">Torpedo spread width</span></div>
-            <div class="control-row"><span class="control-key">E</span><span class="control-desc">VLS salvo</span></div>
-            <div class="control-row"><span class="control-key">C</span><span class="control-desc">VLS tactical HUD</span></div>
-            <div class="control-row"><span class="control-key">Q</span><span class="control-desc">Smoke generator</span></div>
-            <div class="control-row"><span class="control-key">G</span><span class="control-desc">Hydroacoustic search</span></div>
-            <div class="control-row"><span class="control-key">F</span><span class="control-desc">Repair party</span></div>
-            <div class="control-row"><span class="control-key">V</span><span class="control-desc">Toggle C-RAM</span></div>
-            <div class="control-row"><span class="control-key">T</span><span class="control-desc">Switch AP / HE shells</span></div>
-            <div class="control-row"><span class="control-key">B</span><span class="control-desc">Submarine: dive / surface</span></div>
-            <div class="control-row"><span class="control-key">L</span><span class="control-desc">Landing ship: beach a tank</span></div>
-            <div class="control-row"><span class="control-key">X / RMB</span><span class="control-desc">Lock nearest target</span></div>
-            <div class="control-row"><span class="control-key">1</span><span class="control-desc">Fleet order: screen</span></div>
-            <div class="control-row"><span class="control-key">2</span><span class="control-desc">Fleet order: attack</span></div>
-            <div class="control-row"><span class="control-key">3</span><span class="control-desc">Fleet order: hold</span></div>
-            <div class="control-row"><span class="control-key">4</span><span class="control-desc">Fleet order: regroup</span></div>
-            <div class="control-row"><span class="control-key">Esc / P</span><span class="control-desc">Pause / command menu</span></div>
-            <div class="control-row"><span class="control-key">R</span><span class="control-desc">Restart mission</span></div>
+            <div class="control-row"><span class="control-key">W / S</span><span class="control-desc" data-i18n="ctlThrottle">Throttle ahead / astern</span></div>
+            <div class="control-row"><span class="control-key">A / D</span><span class="control-desc" data-i18n="ctlRudder">Rudder port / starboard</span></div>
+            <div class="control-row"><span class="control-key">Shift</span><span class="control-desc" data-i18n="ctlBoost">Engine boost</span></div>
+            <div class="control-row"><span class="control-key">LMB</span><span class="control-desc" data-i18n="ctlGuns">Fire guns / helicopter</span></div>
+            <div class="control-row"><span class="control-key">Space</span><span class="control-desc" data-i18n="ctlTorps">Torpedoes (aim at cursor / lock)</span></div>
+            <div class="control-row"><span class="control-key">Wheel</span><span class="control-desc" data-i18n="ctlSpread">Torpedo spread width</span></div>
+            <div class="control-row"><span class="control-key">E</span><span class="control-desc" data-i18n="ctlVls">VLS salvo</span></div>
+            <div class="control-row"><span class="control-key">C</span><span class="control-desc" data-i18n="ctlVlsHud">VLS tactical HUD</span></div>
+            <div class="control-row"><span class="control-key">Q</span><span class="control-desc" data-i18n="ctlSmoke">Smoke generator</span></div>
+            <div class="control-row"><span class="control-key">G</span><span class="control-desc" data-i18n="ctlHydro">Hydroacoustic search</span></div>
+            <div class="control-row"><span class="control-key">F</span><span class="control-desc" data-i18n="ctlRepair">Repair party</span></div>
+            <div class="control-row"><span class="control-key">V</span><span class="control-desc" data-i18n="ctlCram">Toggle C-RAM</span></div>
+            <div class="control-row"><span class="control-key">T</span><span class="control-desc" data-i18n="ctlShell">Switch AP / HE shells</span></div>
+            <div class="control-row"><span class="control-key">B</span><span class="control-desc" data-i18n="ctlDive">Submarine: dive / surface</span></div>
+            <div class="control-row"><span class="control-key">L</span><span class="control-desc" data-i18n="ctlTank">Landing ship: beach a tank</span></div>
+            <div class="control-row"><span class="control-key">X / RMB</span><span class="control-desc" data-i18n="ctlLock">Lock nearest target</span></div>
+            <div class="control-row"><span class="control-key">1</span><span class="control-desc" data-i18n="ctlScreen">Fleet order: screen</span></div>
+            <div class="control-row"><span class="control-key">2</span><span class="control-desc" data-i18n="ctlAttack">Fleet order: attack</span></div>
+            <div class="control-row"><span class="control-key">3</span><span class="control-desc" data-i18n="ctlHold">Fleet order: hold</span></div>
+            <div class="control-row"><span class="control-key">4</span><span class="control-desc" data-i18n="ctlRegroup">Fleet order: regroup</span></div>
+            <div class="control-row"><span class="control-key">Esc / P</span><span class="control-desc" data-i18n="ctlPause">Pause / command menu</span></div>
+            <div class="control-row"><span class="control-key">R</span><span class="control-desc" data-i18n="ctlRestart">Restart mission</span></div>
           </div>
         </div>
       </div>
@@ -919,9 +919,9 @@
         <button id="btn-0" onclick="selectPlayerShip(0)">[3] Heavy DD</button>
         <button id="btn-1" onclick="selectPlayerShip(1)">[4] Destroyer</button>
       </div>
-      <button id="menu-btn" class="util-btn" onclick="openCommandMenu()">MENU [ESC]</button>
-      <button id="mute-btn" class="util-btn" onclick="toggleMute()">SFX: ON</button>
-      <button class="util-btn" onclick="restartMission()">[R] Restart</button>
+      <button id="menu-btn" class="util-btn" onclick="openCommandMenu()" data-i18n="menuBtn">MENU [ESC]</button>
+      <button id="mute-btn" class="util-btn" onclick="toggleMute()" data-i18n="sfxOn">SFX: ON</button>
+      <button class="util-btn" onclick="restartMission()" data-i18n="restartBtn">[R] Restart</button>
     </div>
   </div>
 
@@ -1110,7 +1110,7 @@ function initAudio() {
 
 function toggleMute() {
   isMuted = !isMuted;
-  document.getElementById('mute-btn').textContent = isMuted ? 'SFX: OFF' : 'SFX: ON';
+  document.getElementById('mute-btn').textContent = isMuted ? tr('sfxOff') : tr('sfxOn');
 }
 
 function playSound(type) {
@@ -4183,6 +4183,73 @@ const I18N = {
     }
   }
 };
+Object.assign(I18N.en, {
+  ctlTitle: 'Bridge controls', ctlThrottle: 'Throttle ahead / astern', ctlRudder: 'Rudder port / starboard', ctlBoost: 'Engine boost', ctlGuns: 'Fire guns / helicopter', ctlTorps: 'Torpedoes (aim at cursor / lock)', ctlSpread: 'Torpedo spread width', ctlVls: 'VLS salvo', ctlVlsHud: 'VLS tactical HUD', ctlSmoke: 'Smoke generator', ctlHydro: 'Hydroacoustic search', ctlRepair: 'Repair party', ctlCram: 'Toggle C-RAM', ctlShell: 'Switch AP / HE shells', ctlDive: 'Submarine: dive / surface', ctlTank: 'Landing ship: beach a tank', ctlLock: 'Lock nearest target', ctlScreen: 'Fleet order: screen', ctlAttack: 'Fleet order: attack', ctlHold: 'Fleet order: hold', ctlRegroup: 'Fleet order: regroup', ctlPause: 'Pause / command menu', ctlRestart: 'Restart mission',
+  aiTitle: 'AI command council', aiNote: 'Local tactical AI is always active and needs no API key. Cloud commanders are optional: they issue fleet-level advice every few seconds, while local AI executes safely. Browser-direct keys stay in memory only and are never saved. Some providers block browser CORS; the included local proxy is the reliable option.',
+  aiConnection: 'Connection', aiLocal: 'Local tactical AI only', aiProxy: 'Local proxy (recommended)', aiDirect: 'Browser direct', proxyUrl: 'Proxy URL', aiTest: 'Test enabled commanders', aiClear: 'Clear session keys',
+  menuBtn: 'MENU [ESC]', restartBtn: '[R] Restart', sfxOn: 'SFX: ON', sfxOff: 'SFX: OFF',
+  maxed: 'MAXED', buy: 'BUY · {n} CR', lv: 'Lv {a}/{b}', commission: 'COMMISSION · {n} CR', commissioned: 'COMMISSIONED', locked: 'LOCKED',
+  statHull: 'Hull', statArmor: 'Armor', statSpeed: 'Speed', statGuns: 'Guns', statAir: 'Air wing', statVls: 'VLS', statNoVls: 'No VLS', statTorps: 'Torpedoes', statNoTorps: 'No torps',
+  traitAir: ' · strike aircraft', traitSub: ' · dive / torpedoes', traitCorv: ' · evasive hull · MANPADS AA · shallow draft · torp ambush',
+  tag_escort: 'Objective', tag_survival: '5 waves', tag_eliminate: 'Deathmatch', tag_zone: 'Capture', tag_island: 'Amphibious', tag_raid: 'Corvettes only',
+  class_corvette: 'Corvette', class_destroyer: 'Destroyer', class_cruiser: 'Cruiser', class_battleship: 'Battleship', class_submarine: 'Submarine', class_carrier: 'Carrier', class_landing: 'Landing Ship', class_monitor: 'Monitor', class_merchant: 'Auxiliary',
+  upg_hull_n: 'Reinforced Hull', upg_hull_d: '+8% flagship hull per level', upg_engine_n: 'Engine Tuning', upg_engine_d: '+5% speed and acceleration per level', upg_reload_n: 'Autoloaders', upg_reload_d: '-6% main gun reload per level', upg_sensors_n: 'Sensor Suite', upg_sensors_d: '+8% detection and hydro range per level', upg_vls_n: 'VLS Capacity', upg_vls_d: '+1 missile per salvo per level', upg_damage_n: 'Damage Control', upg_damage_d: '+1 repair charge and faster repair per level',
+  'reason_Flagship sunk': 'Flagship sunk', 'reason_Convoy reached the extraction corridor': 'Convoy reached the extraction corridor', 'reason_All supply ships lost': 'All supply ships lost', 'reason_Escort window expired': 'Escort window expired', 'reason_Enemy fleet eliminated': 'Enemy fleet eliminated', 'reason_Fleet wiped out': 'Fleet wiped out', 'reason_Control points reached': 'Control points reached', 'reason_Enemy control points reached': 'Enemy control points reached', 'reason_Time expired': 'Time expired', 'reason_All islands captured': 'All islands captured', 'reason_All islands lost to the enemy': 'All islands lost to the enemy', 'reason_Shallow objectives secured': 'Shallow objectives secured', 'reason_Enemy secured the shallows': 'Enemy secured the shallows', 'reason_All assault waves repelled': 'All assault waves repelled', 'reason_Command zone overrun': 'Command zone overrun'
+});
+Object.assign(I18N.es, {
+  ctlTitle: 'Controles del puente', ctlThrottle: 'Avante / atrás', ctlRudder: 'Timón babor / estribor', ctlBoost: 'Turbo motor', ctlGuns: 'Disparar cañones / helicóptero', ctlTorps: 'Torpedos (apuntar al cursor / fijado)', ctlSpread: 'Ancho de dispersión de torpedos', ctlVls: 'Salva VLS', ctlVlsHud: 'HUD táctico VLS', ctlSmoke: 'Generador de humo', ctlHydro: 'Búsqueda hidroacústica', ctlRepair: 'Equipo de reparación', ctlCram: 'Alternar C-RAM', ctlShell: 'Cambiar proyectiles AP / HE', ctlDive: 'Submarino: sumergir / emerger', ctlTank: 'Buque de desembarco: varar un tanque', ctlLock: 'Fijar blanco más cercano', ctlScreen: 'Orden: proteger', ctlAttack: 'Orden: atacar', ctlHold: 'Orden: mantener', ctlRegroup: 'Orden: reagrupar', ctlPause: 'Pausa / menú de mando', ctlRestart: 'Reiniciar misión',
+  aiTitle: 'Consejo de mando IA', aiNote: 'La IA táctica local siempre está activa y no necesita clave API. Los comandantes en la nube son opcionales: dan consejos de flota cada pocos segundos mientras la IA local ejecuta con seguridad. Las claves directas del navegador solo quedan en memoria. Algunos proveedores bloquean CORS; el proxy local incluido es la opción fiable.',
+  aiConnection: 'Conexión', aiLocal: 'Solo IA táctica local', aiProxy: 'Proxy local (recomendado)', aiDirect: 'Directo desde navegador', proxyUrl: 'URL del proxy', aiTest: 'Probar comandantes activos', aiClear: 'Borrar claves de sesión',
+  menuBtn: 'MENÚ [ESC]', restartBtn: '[R] Reiniciar', sfxOn: 'SFX: ON', sfxOff: 'SFX: OFF',
+  maxed: 'MÁXIMO', buy: 'COMPRAR · {n} CR', lv: 'Nv {a}/{b}', commission: 'COMISIONAR · {n} CR', commissioned: 'COMISIONADO', locked: 'BLOQUEADO',
+  statHull: 'Casco', statArmor: 'Blindaje', statSpeed: 'Velocidad', statGuns: 'Cañones', statAir: 'Ala aérea', statVls: 'VLS', statNoVls: 'Sin VLS', statTorps: 'Torpedos', statNoTorps: 'Sin torp',
+  traitAir: ' · aviones de ataque', traitSub: ' · buceo / torpedos', traitCorv: ' · casco evasivo · AA MANPADS · calado poco · emboscada torp',
+  tag_escort: 'Objetivo', tag_survival: '5 oleadas', tag_eliminate: 'Duelo', tag_zone: 'Captura', tag_island: 'Anfibio', tag_raid: 'Solo corbetas',
+  class_corvette: 'Corbeta', class_destroyer: 'Destructor', class_cruiser: 'Crucero', class_battleship: 'Acorazado', class_submarine: 'Submarino', class_carrier: 'Portaaviones', class_landing: 'Buque de desembarco', class_monitor: 'Monitor', class_merchant: 'Auxiliar',
+  upg_hull_n: 'Casco reforzado', upg_hull_d: '+8% casco del insignia por nivel', upg_engine_n: 'Ajuste de motor', upg_engine_d: '+5% velocidad y aceleración por nivel', upg_reload_n: 'Autocargadores', upg_reload_d: '-6% recarga de cañones por nivel', upg_sensors_n: 'Suite de sensores', upg_sensors_d: '+8% detección e hidro por nivel', upg_vls_n: 'Capacidad VLS', upg_vls_d: '+1 misil por salva por nivel', upg_damage_n: 'Control de daños', upg_damage_d: '+1 carga de reparación y reparación más rápida por nivel',
+  'reason_Flagship sunk': 'Insignia hundida', 'reason_Convoy reached the extraction corridor': 'Convoy llegó al corredor de extracción', 'reason_All supply ships lost': 'Todos los suministros perdidos', 'reason_Escort window expired': 'Ventana de escolta expirada', 'reason_Enemy fleet eliminated': 'Flota enemiga eliminada', 'reason_Fleet wiped out': 'Flota aniquilada', 'reason_Control points reached': 'Puntos de control alcanzados', 'reason_Enemy control points reached': 'Enemigo alcanzó puntos de control', 'reason_Time expired': 'Tiempo agotado', 'reason_All islands captured': 'Todas las islas capturadas', 'reason_All islands lost to the enemy': 'Todas las islas perdidas', 'reason_Shallow objectives secured': 'Objetivos de bajíos asegurados', 'reason_Enemy secured the shallows': 'Enemigo aseguró los bajíos', 'reason_All assault waves repelled': 'Todas las oleadas rechazadas', 'reason_Command zone overrun': 'Zona de mando invadida'
+});
+Object.assign(I18N.fr, {
+  ctlTitle: 'Commandes de passerelle', ctlThrottle: 'Avant / arrière', ctlRudder: 'Barre bâbord / tribord', ctlBoost: 'Boost moteur', ctlGuns: 'Tirer canons / hélicoptère', ctlTorps: 'Torpilles (viser curseur / verrou)', ctlSpread: 'Largeur de dispersion des torpilles', ctlVls: 'Salve VLS', ctlVlsHud: 'HUD tactique VLS', ctlSmoke: 'Générateur de fumée', ctlHydro: 'Recherche hydroacoustique', ctlRepair: 'Équipe de réparation', ctlCram: 'Basculer C-RAM', ctlShell: 'Changer obus AP / HE', ctlDive: 'Sous-marin : plonger / surface', ctlTank: 'Navire de débarquement : poser un char', ctlLock: 'Verrouiller la cible la plus proche', ctlScreen: 'Ordre : écran', ctlAttack: 'Ordre : attaque', ctlHold: 'Ordre : tenir', ctlRegroup: 'Ordre : regrouper', ctlPause: 'Pause / menu de commandement', ctlRestart: 'Recommencer la mission',
+  aiTitle: 'Conseil de commandement IA', aiNote: 'L’IA tactique locale est toujours active et ne nécessite aucune clé API. Les commandants cloud sont optionnels : ils donnent des conseils de flotte toutes les quelques secondes pendant que l’IA locale exécute en sécurité. Les clés directes du navigateur restent en mémoire uniquement. Certains fournisseurs bloquent CORS ; le proxy local inclus est l’option fiable.',
+  aiConnection: 'Connexion', aiLocal: 'IA tactique locale seule', aiProxy: 'Proxy local (recommandé)', aiDirect: 'Direct navigateur', proxyUrl: 'URL du proxy', aiTest: 'Tester les commandants actifs', aiClear: 'Effacer les clés de session',
+  menuBtn: 'MENU [ESC]', restartBtn: '[R] Recommencer', sfxOn: 'SFX : ON', sfxOff: 'SFX : OFF',
+  maxed: 'MAX', buy: 'ACHETER · {n} CR', lv: 'Nv {a}/{b}', commission: 'COMMISSIONNER · {n} CR', commissioned: 'COMMISSIONNÉ', locked: 'VERROUILLÉ',
+  statHull: 'Coque', statArmor: 'Blindage', statSpeed: 'Vitesse', statGuns: 'Canons', statAir: 'Groupe aérien', statVls: 'VLS', statNoVls: 'Sans VLS', statTorps: 'Torpilles', statNoTorps: 'Sans torp',
+  traitAir: ' · avions d’attaque', traitSub: ' · plongée / torpilles', traitCorv: ' · coque évasive · AA MANPADS · faible tirant d’eau · embuscade torp',
+  tag_escort: 'Objectif', tag_survival: '5 vagues', tag_eliminate: 'Duel', tag_zone: 'Capture', tag_island: 'Amphibie', tag_raid: 'Corvettes seules',
+  class_corvette: 'Corvette', class_destroyer: 'Destroyer', class_cruiser: 'Croiseur', class_battleship: 'Cuirassé', class_submarine: 'Sous-marin', class_carrier: 'Porte-avions', class_landing: 'Navire de débarquement', class_monitor: 'Monitor', class_merchant: 'Auxiliaire',
+  upg_hull_n: 'Coque renforcée', upg_hull_d: '+8% coque de l’amiral par niveau', upg_engine_n: 'Réglage moteur', upg_engine_d: '+5% vitesse et accélération par niveau', upg_reload_n: 'Autoloaders', upg_reload_d: '-6% rechargement des canons par niveau', upg_sensors_n: 'Suite de capteurs', upg_sensors_d: '+8% détection et hydro par niveau', upg_vls_n: 'Capacité VLS', upg_vls_d: '+1 missile par salve par niveau', upg_damage_n: 'Contrôle des avaries', upg_damage_d: '+1 charge de réparation et réparation plus rapide par niveau',
+  'reason_Flagship sunk': 'Amiral coulé', 'reason_Convoy reached the extraction corridor': 'Convoi arrivé au corridor d’extraction', 'reason_All supply ships lost': 'Tous les ravitailleurs perdus', 'reason_Escort window expired': 'Fenêtre d’escorte expirée', 'reason_Enemy fleet eliminated': 'Flotte ennemie éliminée', 'reason_Fleet wiped out': 'Flotte anéantie', 'reason_Control points reached': 'Points de contrôle atteints', 'reason_Enemy control points reached': 'L’ennemi a atteint les points de contrôle', 'reason_Time expired': 'Temps écoulé', 'reason_All islands captured': 'Toutes les îles capturées', 'reason_All islands lost to the enemy': 'Toutes les îles perdues', 'reason_Shallow objectives secured': 'Objectifs des hauts-fonds sécurisés', 'reason_Enemy secured the shallows': 'L’ennemi a sécurisé les hauts-fonds', 'reason_All assault waves repelled': 'Toutes les vagues repoussées', 'reason_Command zone overrun': 'Zone de commandement envahie'
+});
+Object.assign(I18N.de, {
+  ctlTitle: 'Brückensteuerung', ctlThrottle: 'Voraus / zurück', ctlRudder: 'Ruder Backbord / Steuerbord', ctlBoost: 'Motor-Boost', ctlGuns: 'Geschütze / Heli feuern', ctlTorps: 'Torpedos (auf Cursor / Lock zielen)', ctlSpread: 'Torpedo-Streubreite', ctlVls: 'VLS-Salve', ctlVlsHud: 'Taktisches VLS-HUD', ctlSmoke: 'Rauchgenerator', ctlHydro: 'Hydroakustische Suche', ctlRepair: 'Reparaturtrupp', ctlCram: 'C-RAM umschalten', ctlShell: 'AP / HE Granaten wechseln', ctlDive: 'U-Boot: tauchen / auftauchen', ctlTank: 'Landungsschiff: Panzer landen', ctlLock: 'Nächstes Ziel erfassen', ctlScreen: 'Befehl: Schirm', ctlAttack: 'Befehl: Angriff', ctlHold: 'Befehl: Halten', ctlRegroup: 'Befehl: Sammeln', ctlPause: 'Pause / Kommandomenü', ctlRestart: 'Mission neu starten',
+  aiTitle: 'KI-Kommandorat', aiNote: 'Lokale taktische KI ist immer aktiv und braucht keinen API-Key. Cloud-Kommandanten sind optional: sie geben alle paar Sekunden Flottenratschläge, während die lokale KI sicher ausführt. Browser-Direktkeys bleiben nur im Speicher. Manche Anbieter blockieren CORS; der mitgelieferte lokale Proxy ist die zuverlässige Option.',
+  aiConnection: 'Verbindung', aiLocal: 'Nur lokale taktische KI', aiProxy: 'Lokaler Proxy (empfohlen)', aiDirect: 'Browser direkt', proxyUrl: 'Proxy-URL', aiTest: 'Aktive Kommandanten testen', aiClear: 'Sitzungskeys löschen',
+  menuBtn: 'MENÜ [ESC]', restartBtn: '[R] Neustart', sfxOn: 'SFX: AN', sfxOff: 'SFX: AUS',
+  maxed: 'MAX', buy: 'KAUFEN · {n} CR', lv: 'St {a}/{b}', commission: 'MUSTERN · {n} CR', commissioned: 'GEMUSTERT', locked: 'GESPERRT',
+  statHull: 'Rumpf', statArmor: 'Panzerung', statSpeed: 'Tempo', statGuns: 'Geschütze', statAir: 'Luftgruppe', statVls: 'VLS', statNoVls: 'Kein VLS', statTorps: 'Torpedos', statNoTorps: 'Keine Torp',
+  traitAir: ' · Angriffsflugzeuge', traitSub: ' · Tauchen / Torpedos', traitCorv: ' · Ausweich-Rumpf · MANPADS-Fla · geringer Tiefgang · Torp-Hinterhalt',
+  tag_escort: 'Ziel', tag_survival: '5 Wellen', tag_eliminate: 'Duell', tag_zone: 'Eroberung', tag_island: 'Amphibisch', tag_raid: 'Nur Korvetten',
+  class_corvette: 'Korvette', class_destroyer: 'Zerstörer', class_cruiser: 'Kreuzer', class_battleship: 'Schlachtschiff', class_submarine: 'U-Boot', class_carrier: 'Träger', class_landing: 'Landungsschiff', class_monitor: 'Monitor', class_merchant: 'Hilfsschiff',
+  upg_hull_n: 'Verstärkter Rumpf', upg_hull_d: '+8% Flaggschiff-Rumpf je Stufe', upg_engine_n: 'Motortuning', upg_engine_d: '+5% Tempo und Beschleunigung je Stufe', upg_reload_n: 'Ladeautomaten', upg_reload_d: '-6% Geschütz-Nachladezeit je Stufe', upg_sensors_n: 'Sensorpaket', upg_sensors_d: '+8% Aufklärung und Hydro je Stufe', upg_vls_n: 'VLS-Kapazität', upg_vls_d: '+1 Rakete je Salve je Stufe', upg_damage_n: 'Schadenskontrolle', upg_damage_d: '+1 Reparatur-Ladung und schnellere Reparatur je Stufe',
+  'reason_Flagship sunk': 'Flaggschiff versenkt', 'reason_Convoy reached the extraction corridor': 'Konvoi erreichte den Extraktionskorridor', 'reason_All supply ships lost': 'Alle Versorger verloren', 'reason_Escort window expired': 'Eskortfenster abgelaufen', 'reason_Enemy fleet eliminated': 'Feindliche Flotte vernichtet', 'reason_Fleet wiped out': 'Flotte aufgerieben', 'reason_Control points reached': 'Kontrollpunkte erreicht', 'reason_Enemy control points reached': 'Feind erreichte Kontrollpunkte', 'reason_Time expired': 'Zeit abgelaufen', 'reason_All islands captured': 'Alle Inseln erobert', 'reason_All islands lost to the enemy': 'Alle Inseln verloren', 'reason_Shallow objectives secured': 'Untiefen-Ziele gesichert', 'reason_Enemy secured the shallows': 'Feind sicherte die Untiefen', 'reason_All assault waves repelled': 'Alle Angriffswellen abgewehrt', 'reason_Command zone overrun': 'Kommandozone überrannt'
+});
+Object.assign(I18N.zh, {
+  ctlTitle: '舰桥操作', ctlThrottle: '前进 / 后退', ctlRudder: '左舵 / 右舵', ctlBoost: '引擎加力', ctlGuns: '开炮 / 直升机', ctlTorps: '鱼雷（瞄准光标/锁定）', ctlSpread: '鱼雷散布宽度', ctlVls: '垂发齐射', ctlVlsHud: '垂发战术HUD', ctlSmoke: '烟幕发生器', ctlHydro: '水声搜索', ctlRepair: '维修队', ctlCram: '切换近防', ctlShell: '切换穿甲/高爆弹', ctlDive: '潜艇：下潜/上浮', ctlTank: '登陆舰：投放坦克', ctlLock: '锁定最近目标', ctlScreen: '命令：掩护', ctlAttack: '命令：进攻', ctlHold: '命令：固守', ctlRegroup: '命令：集结', ctlPause: '暂停 / 指挥菜单', ctlRestart: '重新开始任务',
+  aiTitle: 'AI指挥委员会', aiNote: '本地战术AI始终运行，无需API密钥。云端指挥官可选：每隔几秒给出舰队级建议，本地AI安全执行。浏览器直连密钥仅存内存。部分服务商阻止CORS；内置本地代理是可靠选择。',
+  aiConnection: '连接', aiLocal: '仅本地战术AI', aiProxy: '本地代理（推荐）', aiDirect: '浏览器直连', proxyUrl: '代理URL', aiTest: '测试启用的指挥官', aiClear: '清除会话密钥',
+  menuBtn: '菜单 [ESC]', restartBtn: '[R] 重启', sfxOn: '音效：开', sfxOff: '音效：关',
+  maxed: '已满级', buy: '购买 · {n} CR', lv: '等级 {a}/{b}', commission: '服役 · {n} CR', commissioned: '已服役', locked: '未解锁',
+  statHull: '船体', statArmor: '装甲', statSpeed: '航速', statGuns: '主炮', statAir: '舰载机', statVls: '垂发', statNoVls: '无垂发', statTorps: '鱼雷', statNoTorps: '无鱼雷',
+  traitAir: ' · 攻击机', traitSub: ' · 潜航/鱼雷', traitCorv: ' · 规避船体 · 单兵防空 · 浅吃水 · 鱼雷伏击',
+  tag_escort: '目标', tag_survival: '5波', tag_eliminate: '歼灭', tag_zone: '占领', tag_island: '两栖', tag_raid: '仅护卫舰',
+  class_corvette: '护卫舰', class_destroyer: '驱逐舰', class_cruiser: '巡洋舰', class_battleship: '战列舰', class_submarine: '潜艇', class_carrier: '航母', class_landing: '登陆舰', class_monitor: '浅水重炮舰', class_merchant: '辅助舰',
+  upg_hull_n: '强化船体', upg_hull_d: '每级+8%旗舰船体', upg_engine_n: '引擎调校', upg_engine_d: '每级+5%航速与加速', upg_reload_n: '自动装填', upg_reload_d: '每级-6%主炮装填', upg_sensors_n: '传感器套件', upg_sensors_d: '每级+8%探测与水听范围', upg_vls_n: '垂发容量', upg_vls_d: '每级齐射+1枚导弹', upg_damage_n: '损管', upg_damage_d: '每级+1维修次数并加快维修',
+  'reason_Flagship sunk': '旗舰沉没', 'reason_Convoy reached the extraction corridor': '船队抵达撤离走廊', 'reason_All supply ships lost': '全部补给船损失', 'reason_Escort window expired': '护航窗口过期', 'reason_Enemy fleet eliminated': '敌方舰队被歼灭', 'reason_Fleet wiped out': '舰队全灭', 'reason_Control points reached': '达到控制点', 'reason_Enemy control points reached': '敌方达到控制点', 'reason_Time expired': '时间耗尽', 'reason_All islands captured': '占领全部岛屿', 'reason_All islands lost to the enemy': '全部岛屿失守', 'reason_Shallow objectives secured': '浅滩目标已夺取', 'reason_Enemy secured the shallows': '敌方夺取浅滩', 'reason_All assault waves repelled': '击退全部进攻波次', 'reason_Command zone overrun': '指挥区域被攻占'
+});
+function trReason(r) { const k = 'reason_' + r; const v = tr(k); return v === k ? r : v; }
+function trClass(c) { return tr('class_' + c); }
 let lang = 'en';
 function tr(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
 function trMode(mode, field) { return (I18N[lang] && I18N[lang].modes && I18N[lang].modes[mode] && I18N[lang].modes[mode][field]) || MODES[mode][field]; }
@@ -4190,6 +4257,7 @@ function trObj(key, vars) { return tr(key).replace(/\{(\w+)\}/g, (m, k) => (vars
 function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = tr(node.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(node => { node.placeholder = tr(node.getAttribute('data-i18n-ph')); });
+  const mb = el('mute-btn'); if (mb) mb.textContent = isMuted ? tr('sfxOff') : tr('sfxOn');
   const sel = el('lang-select'); if (sel) sel.value = lang;
   renderMenu(); renderModes(); renderShips(); renderBriefing(); renderShop();
   if (gameState === 'playing' || gameState === 'paused') updateHUD();
@@ -4406,7 +4474,7 @@ function shipPortrait(idx) {
 function renderModes() {
   el('mode-list').innerHTML = Object.entries(MODES).map(([key, mode]) => `
     <div class="mode-card ${currentMode === key ? 'selected' : ''}" onclick="selectMode('${key}')">
-      <div class="card-title"><span>${MODE_ICON[key] || ''} ${esc(trMode(key, 'name'))}</span><span class="card-tag">${esc(mode.tag)}</span></div>
+      <div class="card-title"><span>${MODE_ICON[key] || ''} ${esc(trMode(key, 'name'))}</span><span class="card-tag">${esc(tr('tag_' + key))}</span></div>
       <div class="card-desc">${esc(trMode(key, 'desc'))}</div>
       <div class="card-stats"><span>${tr('win')}: ${esc(trMode(key, 'win'))}</span><span>${tr('lose')}: ${esc(trMode(key, 'lose'))}</span></div>
     </div>`).join('');
@@ -4436,12 +4504,12 @@ function renderShips() {
     return `
     <div class="ship-card ${selectedShipIdx === idx ? 'selected' : ''} ${unlocked ? '' : 'locked'}" onclick="${unlocked ? `selectPlayerShip(${idx})` : `buyShip(${idx})`}">
       <img class="ship-thumb" src="${shipPortrait(idx)}" alt="${esc(ship.name)}">
-      <div class="card-title"><span>${esc(ship.name)}</span><span class="card-tag">${unlocked ? esc(ship.shortName) : 'LOCKED'}</span></div>
+      <div class="card-title"><span>${esc(ship.name)}</span><span class="card-tag">${unlocked ? esc(ship.shortName) : tr('locked')}</span></div>
       <div class="card-stats">
-        <span>${CLASS_ICON[ship.hullClass] || ''} ${esc(CLASS_LABEL[ship.hullClass] || 'Ship')}</span><span>Hull ${ship.maxHp}</span><span>Armor ${ship.armor}</span><span>Speed ${(ship.maxSpeed * 10.5).toFixed(0)} kts</span>
-        <span>${ship.aircraft ? `Air wing ${ship.aircraft.count}` : `Guns ${ship.turrets.length}`}</span><span>${ship.vls ? 'VLS' : 'No VLS'}</span><span>${ship.torps.length ? 'Torpedoes' : 'No torps'}</span>
+        <span>${CLASS_ICON[ship.hullClass] || ''} ${esc(trClass(ship.hullClass))}</span><span>${tr('statHull')} ${ship.maxHp}</span><span>${tr('statArmor')} ${ship.armor}</span><span>${tr('statSpeed')} ${(ship.maxSpeed * 10.5).toFixed(0)} kts</span>
+        <span>${ship.aircraft ? `${tr('statAir')} ${ship.aircraft.count}` : `${tr('statGuns')} ${ship.turrets.length}`}</span><span>${ship.vls ? tr('statVls') : tr('statNoVls')}</span><span>${ship.torps.length ? tr('statTorps') : tr('statNoTorps')}</span>
       </div>
-      ${unlocked ? '' : `<div class="card-desc">Click to commission · ${ship.unlockCost} CR</div>`}
+      ${unlocked ? '' : `<div class="card-desc">${trObj('commission', { n: ship.unlockCost })}</div>`}
     </div>`;
   }).join('');
 }
@@ -4470,11 +4538,11 @@ function renderShop() {
     const pips = Array.from({ length: upg.max }, (_, idx) => `<span class="level-pip ${idx < level ? 'filled' : ''}"></span>`).join('');
     return `
       <div class="upgrade-card">
-        <div class="card-title"><span>${UPG_ICON[key] || ''} ${esc(upg.name)}</span><span class="card-tag">Lv ${level}/${upg.max}</span></div>
-        <div class="card-desc">${esc(upg.desc)}</div>
+        <div class="card-title"><span>${UPG_ICON[key] || ''} ${esc(tr('upg_' + key + '_n'))}</span><span class="card-tag">${trObj('lv', { a: level, b: upg.max })}</span></div>
+        <div class="card-desc">${esc(tr('upg_' + key + '_d'))}</div>
         <div class="upgrade-level">${pips}</div>
         <button class="upgrade-buy" onclick="buyUpgrade('${key}')" ${maxed || !affordable ? 'disabled' : ''}>
-          ${maxed ? 'MAXED' : `BUY · ${cost} CR`}
+          ${maxed ? tr('maxed') : trObj('buy', { n: cost })}
         </button>
       </div>`;
   }).join('');
@@ -4485,10 +4553,10 @@ function renderShop() {
     return `
       <div class="upgrade-card">
         <img class="ship-thumb" src="${shipPortrait(idx)}" alt="${esc(ship.name)}">
-        <div class="card-title"><span>${CLASS_ICON[ship.hullClass] || ''} ${esc(ship.name)}</span><span class="card-tag">${esc(CLASS_LABEL[ship.hullClass])}</span></div>
-        <div class="card-desc">${esc(ship.shortName)} · Hull ${ship.maxHp} · Armor ${ship.armor} · ${(ship.maxSpeed * 10.5).toFixed(0)} kts${ship.aircraft ? ' · strike aircraft' : ''}${ship.hullClass === 'submarine' ? ' · dive / torpedoes' : ''}${ship.hullClass === 'corvette' ? ' · evasive hull · MANPADS AA · shallow draft · torp ambush' : ''}</div>
+        <div class="card-title"><span>${CLASS_ICON[ship.hullClass] || ''} ${esc(ship.name)}</span><span class="card-tag">${esc(trClass(ship.hullClass))}</span></div>
+        <div class="card-desc">${esc(ship.shortName)} · ${tr('statHull')} ${ship.maxHp} · ${tr('statArmor')} ${ship.armor} · ${(ship.maxSpeed * 10.5).toFixed(0)} kts${ship.aircraft ? tr('traitAir') : ''}${ship.hullClass === 'submarine' ? tr('traitSub') : ''}${ship.hullClass === 'corvette' ? tr('traitCorv') : ''}</div>
         <button class="upgrade-buy" onclick="buyShip(${idx})" ${unlocked || !affordable ? 'disabled' : ''}>
-          ${unlocked ? 'COMMISSIONED' : `COMMISSION · ${ship.unlockCost} CR`}
+          ${unlocked ? tr('commissioned') : trObj('commission', { n: ship.unlockCost })}
         </button>
       </div>`;
   }).join('');
@@ -6780,7 +6848,7 @@ function endMission(win, reason, silent = false) {
 function showBattleEndOverlay(win, reason) {
   el('overlay-title').textContent = win ? tr('winTitle') : tr('loseTitle');
   el('overlay-title').style.color = win ? '#4ade80' : '#ef4444';
-  el('overlay-sub').textContent = reason || missionResultReason;
+  el('overlay-sub').textContent = trReason(reason || missionResultReason);
   el('sum-score').textContent = score.toLocaleString();
   el('sum-wave').textContent = currentMode === 'survival' ? wave : '—';
   el('sum-kills').textContent = totalKills;
@@ -7445,16 +7513,23 @@ function mpStatus(text, cls) {
   if (n) { n.textContent = text; n.className = 'provider-status ' + (cls || ''); }
 }
 function mpSend(obj) { if (net.ws && net.ws.readyState === 1) net.ws.send(JSON.stringify(obj)); }
-function mpConnect(onOpen) {
-  const url = el('mp-url').value || 'ws://127.0.0.1:8788';
+function mpConnect(onOpen, retried) {
+  const url = el('mp-url').value || 'ws://127.0.0.1:8789';
   if (location.protocol === 'https:' && url.startsWith('ws://')) mpStatus(tr('httpsWarn'), 'err');
-  if (net.ws) net.ws.close();
+  if (net.ws) { net.ws.onclose = null; net.ws.onerror = null; net.ws.close(); }
   const ws = new WebSocket(url);
   net.ws = ws;
   ws.onopen = () => onOpen(ws);
   ws.onmessage = e => mpMessage(JSON.parse(e.data));
-  ws.onclose = () => { mpStatus(`${tr('disconnected')} — ${url}`, 'err'); net.role = null; };
-  ws.onerror = () => mpStatus(`${tr('reachErr')} — ${url}`, 'err');
+  const fail = msg => {
+    net.role = null;
+    if (!retried && url.includes(':8788')) {
+      el('mp-url').value = url.replace(':8788', ':8789');
+      mpConnect(onOpen, true);
+    } else mpStatus(msg, 'err');
+  };
+  ws.onclose = () => fail(`${tr('disconnected')} — ${url}`);
+  ws.onerror = () => fail(`${tr('reachErr')} — ${url}`);
 }
 function mpHost() {
   net.mode = el('mp-mode').value;
