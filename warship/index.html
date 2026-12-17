@@ -7635,6 +7635,9 @@ function bootGame() {
   lang = (profile.settings && profile.settings.lang) || 'en';
   applyLang();
   mpStatus(tr('notConnected'));
+  if (typeof location !== 'undefined' && /^(\d+\.){3}\d+$/.test(location.hostname) && location.hostname !== '127.0.0.1') {
+    el('mp-url').value = 'ws://' + location.hostname + ':8790';
+  }
   requestAnimationFrame(loop);
 }
 bootGame();
