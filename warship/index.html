@@ -808,7 +808,7 @@
       <div id="panel-multiplayer" class="menu-panel">
         <div class="menu-card">
           <h2 data-i18n="mpTitle">Multiplayer</h2>
-          <div class="ai-note"><span data-i18n="mpNote">Host runs the simulation; a friend joins with the room code and controls a second flagship. Co-op vs AI, or versus. Start the relay first:</span> <code>npm install &amp;&amp; npm run multiplayer</code>.</div>
+          <div class="ai-note"><span data-i18n="mpNote">Host runs the simulation; a friend joins with the room code and controls a second flagship. Co-op vs AI, or versus. Start the relay first:</span> <code>npm install &amp;&amp; npm run multiplayer</code>. <span data-i18n="mpSame">Both players must use the SAME Relay URL. On home Wi-Fi use the LAN page (http://&lt;host-ip&gt;:8931) and ws://&lt;host-ip&gt;:8790.</span></div>
           <div class="form-row" style="margin-top:0">
             <div class="field"><label for="mp-url" data-i18n="relayUrl">Relay URL</label><input id="mp-url" value="ws://127.0.0.1:8790"></div>
             <div class="field"><label for="mp-mode" data-i18n="mpMode">Mode</label><select id="mp-mode"><option value="coop" data-i18n="coop">Co-op vs AI</option><option value="versus" data-i18n="versus">Versus</option></select></div>
@@ -932,7 +932,7 @@
     <canvas id="game"></canvas>
 
     <div id="command-panel">
-      <div class="command-title" data-i18n="fleetCommand">Fleet command</div>
+      <div class="command-title"><span data-i18n="fleetCommand">Fleet command</span> <span id="link-badge" style="margin-left:8px;font-size:11px;color:#94a3b8"></span></div>
       <div id="objective-text" data-i18n="awaiting">Awaiting deployment.</div>
       <div class="order-buttons">
         <button class="order-btn active" data-order="screen" onclick="setFleetOrder('screen')">[1] 🛡 <span data-i18n="orderScreen">Screen</span></button>
@@ -1388,7 +1388,7 @@ function pushRibbon(text) {
   const rack = document.getElementById('ribbon-rack');
   const el = document.createElement('div');
   el.className = 'ribbon';
-  el.textContent = text;
+  el.textContent = trRibbon(text);
   rack.appendChild(el);
   setTimeout(() => {
     el.style.opacity = '0';
@@ -4248,6 +4248,66 @@ Object.assign(I18N.zh, {
   upg_hull_n: '强化船体', upg_hull_d: '每级+8%旗舰船体', upg_engine_n: '引擎调校', upg_engine_d: '每级+5%航速与加速', upg_reload_n: '自动装填', upg_reload_d: '每级-6%主炮装填', upg_sensors_n: '传感器套件', upg_sensors_d: '每级+8%探测与水听范围', upg_vls_n: '垂发容量', upg_vls_d: '每级齐射+1枚导弹', upg_damage_n: '损管', upg_damage_d: '每级+1维修次数并加快维修',
   'reason_Flagship sunk': '旗舰沉没', 'reason_Convoy reached the extraction corridor': '船队抵达撤离走廊', 'reason_All supply ships lost': '全部补给船损失', 'reason_Escort window expired': '护航窗口过期', 'reason_Enemy fleet eliminated': '敌方舰队被歼灭', 'reason_Fleet wiped out': '舰队全灭', 'reason_Control points reached': '达到控制点', 'reason_Enemy control points reached': '敌方达到控制点', 'reason_Time expired': '时间耗尽', 'reason_All islands captured': '占领全部岛屿', 'reason_All islands lost to the enemy': '全部岛屿失守', 'reason_Shallow objectives secured': '浅滩目标已夺取', 'reason_Enemy secured the shallows': '敌方夺取浅滩', 'reason_All assault waves repelled': '击退全部进攻波次', 'reason_Command zone overrun': '指挥区域被攻占'
 });
+Object.assign(I18N.en, {
+  ship_0: 'Heavy Destroyer', ship_1: 'Standard Destroyer', ship_2: 'Heavy Corvette', ship_3: 'Light ASW Corvette', ship_4: 'KRAKEN-09 Boss Battleship', ship_5: 'Liberty Supply Ship', ship_6: 'Heavy Cruiser', ship_7: 'Fast Battleship', ship_8: 'Attack Submarine', ship_9: 'Fleet Carrier', ship_10: 'Light Cruiser', ship_11: 'Battlecruiser', ship_12: 'Missile Cruiser', ship_13: 'Dreadnought Battleship', ship_14: 'Landing Ship (Tank)', ship_15: 'Coastal Monitor',
+  solo: 'SOLO', link: 'LINK', mpSame: 'Both players must use the SAME Relay URL. On home Wi-Fi use the LAN page (http://<host-ip>:8931) and ws://<host-ip>:8790.',
+  ribFleetOrder: 'FLEET ORDER', ribVlsReload: 'VLS RELOADING ({s})', ribHydro: 'HYDRO SONAR ACTIVE ({s})', ribLock: 'TARGET LOCKED', ribSalvo: 'VLS SALVO', ribHeliSalvo: 'HELI SALVO', ribCommissioned: '{n} COMMISSIONED', ribSea: 'SEA STATE', ribSeaStorm: 'ROUGH SEAS DEGRADE GUNNERY & SENSORS', ribSeaSwell: 'MODERATE GUNNERY DISPERSION', ribSeaCalm: 'CLEAR WATER, STEADY GUNS', ribOpStart: '{n} — OPERATION START',
+  'rib_SPAWN PROTECTION ACTIVE — 8 SECONDS': 'SPAWN PROTECTION ACTIVE — 8 SECONDS', 'rib_ALLIED REINFORCEMENTS ARRIVED': 'ALLIED REINFORCEMENTS ARRIVED', 'rib_C-RAM CIWS: ENGAGED': 'C-RAM CIWS: ENGAGED', 'rib_C-RAM CIWS: STANDBY': 'C-RAM CIWS: STANDBY', 'rib_NO VLS BATTERY ON THIS CLASS': 'NO VLS BATTERY ON THIS CLASS', 'rib_VLS TACTICAL LINK: ONLINE': 'VLS TACTICAL LINK: ONLINE', 'rib_SMOKE GENERATOR ACTIVE': 'SMOKE GENERATOR ACTIVE', 'rib_REPAIR PARTY ENGAGED': 'REPAIR PARTY ENGAGED', 'rib_NO VLS BATTERY EQUIPPED': 'NO VLS BATTERY EQUIPPED', 'rib_ENGINE BOOST OVERHEATED': 'ENGINE BOOST OVERHEATED', 'rib_NOT ENOUGH CREDITS TO COMMISSION': 'NOT ENOUGH CREDITS TO COMMISSION', 'rib_FLAGSHIP SELECTION IS LOCKED DURING OPERATIONS': 'FLAGSHIP SELECTION IS LOCKED DURING OPERATIONS', 'rib_HELI SHOT DOWN — BACK TO THE BRIDGE': 'HELI SHOT DOWN — BACK TO THE BRIDGE', 'rib_MANPADS LAUNCH — AIR TARGET ENGAGED': 'MANPADS LAUNCH — AIR TARGET ENGAGED', 'rib_SURFACE TO LAUNCH MISSILES': 'SURFACE TO LAUNCH MISSILES', 'rib_ONLY SUBMARINES CAN DIVE': 'ONLY SUBMARINES CAN DIVE', 'rib_DIVING — STEALTH + TORPEDOES ONLY': 'DIVING — STEALTH + TORPEDOES ONLY', 'rib_SURFACING — MISSILES AVAILABLE': 'SURFACING — MISSILES AVAILABLE', 'rib_RETURNING TO BRIDGE': 'RETURNING TO BRIDGE', 'rib_YOU HAVE THE AIRCRAFT': 'YOU HAVE THE AIRCRAFT', 'rib_FLIGHT DECK RECOVERING': 'FLIGHT DECK RECOVERING', 'rib_AIRCRAFT LOST — BACK TO THE BRIDGE': 'AIRCRAFT LOST — BACK TO THE BRIDGE', 'rib_AIRCRAFT RECOVERED — BACK TO THE BRIDGE': 'AIRCRAFT RECOVERED — BACK TO THE BRIDGE', 'rib_NO HELICOPTER ON THIS HULL': 'NO HELICOPTER ON THIS HULL', 'rib_ALREADY PILOTING — Z TO RETURN FIRST': 'ALREADY PILOTING — Z TO RETURN FIRST', 'rib_HELI AIRBORNE — YOU HAVE THE HELICOPTER · Z TO RETURN': 'HELI AIRBORNE — YOU HAVE THE HELICOPTER · Z TO RETURN', 'rib_HELI RETURNING TO PAD — BACK TO THE BRIDGE': 'HELI RETURNING TO PAD — BACK TO THE BRIDGE', 'rib_TAKEOFF — YOU HAVE THE AIRCRAFT · Z TO RETURN': 'TAKEOFF — YOU HAVE THE AIRCRAFT · Z TO RETURN', 'rib_F-35 WING OF 5 AWAY — FORMATION ON YOUR LEAD': 'F-35 WING OF 5 AWAY — FORMATION ON YOUR LEAD', 'rib_F-35 PAIR AWAY': 'F-35 PAIR AWAY', 'rib_PREVIOUS WING RECOVERED — NEW WING LAUNCHING': 'PREVIOUS WING RECOVERED — NEW WING LAUNCHING', 'rib_SHALLOW WATER — LAND CLUTTER CONCEALS YOU (CORVETTE ONLY)': 'SHALLOW WATER — LAND CLUTTER CONCEALS YOU (CORVETTE ONLY)', 'rib_SHALLOWS BLOCKED — DRAFT TOO DEEP (CORVETTES ONLY)': 'SHALLOWS BLOCKED — DRAFT TOO DEEP (CORVETTES ONLY)', 'rib_MOVE CLOSER TO AN ISLAND BEACH': 'MOVE CLOSER TO AN ISLAND BEACH', 'rib_ISLAND GARRISON FULL': 'ISLAND GARRISON FULL', 'rib_ONLY LANDING SHIPS CARRY VEHICLES': 'ONLY LANDING SHIPS CARRY VEHICLES', 'rib_KRAKEN-09 HAS ENTERED THE BATTLESPACE': 'KRAKEN-09 HAS ENTERED THE BATTLESPACE', 'rib_ENEMY INTERCEPTORS DETECTED': 'ENEMY INTERCEPTORS DETECTED', 'rib_NO AIRCRAFT — FLAGSHIP IS NOT A CARRIER': 'NO AIRCRAFT — FLAGSHIP IS NOT A CARRIER', 'rib_HELI REARMED — BACK ON STATION': 'HELI REARMED — BACK ON STATION', 'rib_C-RAM INTERCEPT': 'C-RAM INTERCEPT', 'rib_PLANE SHOT DOWN': 'PLANE SHOT DOWN', 'rib_HELI DOWN': 'HELI DOWN', 'rib_ISLAND CAPTURED': 'ISLAND CAPTURED', 'rib_OBJECTIVE SECURED': 'OBJECTIVE SECURED', 'rib_TANK DESTROYED': 'TANK DESTROYED', 'rib_CONVOY EXTRACTED': 'CONVOY EXTRACTED',
+  msg_Ready: 'Ready', msg_Screening: 'Screening', 'msg_Amphibious assault': 'Amphibious assault', 'msg_Submerged — torpedo attack': 'Submerged — torpedo attack', 'msg_Surfaced — missile launch': 'Surfaced — missile launch', 'msg_Flight ops — standoff': 'Flight ops — standoff', 'msg_Laying smoke': 'Laying smoke', 'msg_Repair party': 'Repair party', 'msg_Evading torpedoes': 'Evading torpedoes', 'msg_Rescuing downed pilot': 'Rescuing downed pilot', 'msg_Securing intel cache': 'Securing intel cache', 'msg_Fighting for the shallows': 'Fighting for the shallows', 'msg_Shallows secured': 'Shallows secured', msgClosing: 'Closing', msgKiting: 'Kiting', msgBroadside: 'Broadside'
+});
+Object.assign(I18N.es, {
+  ship_0: 'Destructor pesado', ship_1: 'Destructor estándar', ship_2: 'Corbeta pesada', ship_3: 'Corbeta ASW ligera', ship_4: 'Acorazado jefe KRAKEN-09', ship_5: 'Buque de suministros Liberty', ship_6: 'Crucero pesado', ship_7: 'Acorazado rápido', ship_8: 'Submarino de ataque', ship_9: 'Portaaviones de flota', ship_10: 'Crucero ligero', ship_11: 'Crucero de batalla', ship_12: 'Crucero misilístico', ship_13: 'Acorazado dreadnought', ship_14: 'Buque de desembarco de tanques', ship_15: 'Monitor costero',
+  solo: 'SOLO', link: 'ENLACE', mpSame: 'Ambos jugadores deben usar la MISMA URL de relay. En Wi-Fi doméstico usen la página LAN (http://<ip-anfitrión>:8931) y ws://<ip-anfitrión>:8790.',
+  ribFleetOrder: 'ORDEN DE FLOTA', ribVlsReload: 'VLS RECARGANDO ({s})', ribHydro: 'SONAR HIDRO ACTIVO ({s})', ribLock: 'BLANCO FIJADO', ribSalvo: 'SALVA VLS', ribHeliSalvo: 'SALVA HELI', ribCommissioned: '{n} COMISIONADO', ribSea: 'ESTADO DEL MAR', ribSeaStorm: 'MAR GRUESO DEGRADA TIRO Y SENSORES', ribSeaSwell: 'DISPERSIÓN DE TIRO MODERADA', ribSeaCalm: 'AGUA CLARA, TIRO ESTABLE', ribOpStart: '{n} — INICIO DE OPERACIÓN',
+  'rib_SPAWN PROTECTION ACTIVE — 8 SECONDS': 'PROTECCIÓN DE APARICIÓN ACTIVA — 8 SEGUNDOS', 'rib_ALLIED REINFORCEMENTS ARRIVED': 'REFUERZOS ALIADOS LLEGARON', 'rib_C-RAM CIWS: ENGAGED': 'C-RAM CIWS: ACTIVO', 'rib_C-RAM CIWS: STANDBY': 'C-RAM CIWS: EN ESPERA', 'rib_NO VLS BATTERY ON THIS CLASS': 'ESTA CLASE NO TIENE VLS', 'rib_VLS TACTICAL LINK: ONLINE': 'ENLACE TÁCTICO VLS: EN LÍNEA', 'rib_SMOKE GENERATOR ACTIVE': 'GENERADOR DE HUMO ACTIVO', 'rib_REPAIR PARTY ENGAGED': 'EQUIPO DE REPARACIÓN ACTIVO', 'rib_NO VLS BATTERY EQUIPPED': 'SIN BATERÍA VLS EQUIPADA', 'rib_ENGINE BOOST OVERHEATED': 'TURBO MOTOR SOBRECALENTADO', 'rib_NOT ENOUGH CREDITS TO COMMISSION': 'CRÉDITOS INSUFICIENTES PARA COMISIONAR', 'rib_FLAGSHIP SELECTION IS LOCKED DURING OPERATIONS': 'SELECCIÓN DE INSIGNIA BLOQUEADA EN OPERACIÓN', 'rib_HELI SHOT DOWN — BACK TO THE BRIDGE': 'HELI DERRIBADO — DE VUELTA AL PUENTE', 'rib_MANPADS LAUNCH — AIR TARGET ENGAGED': 'MANPADS LANZADO — BLANCO AÉREO ATACADO', 'rib_SURFACE TO LAUNCH MISSILES': 'EMERGE PARA LANZAR MISILES', 'rib_ONLY SUBMARINES CAN DIVE': 'SOLO LOS SUBMARINOS PUEDEN SUMERGIRSE', 'rib_DIVING — STEALTH + TORPEDOES ONLY': 'SUMERGIDO — SIGILO + SOLO TORPEDOS', 'rib_SURFACING — MISSILES AVAILABLE': 'EMERGIENDO — MISILES DISPONIBLES', 'rib_RETURNING TO BRIDGE': 'DE VUELTA AL PUENTE', 'rib_YOU HAVE THE AIRCRAFT': 'TIENES EL AVIÓN', 'rib_FLIGHT DECK RECOVERING': 'CUBIERTA DE VUELO RECUPERANDO', 'rib_AIRCRAFT LOST — BACK TO THE BRIDGE': 'AVIÓN PERDIDO — DE VUELTA AL PUENTE', 'rib_AIRCRAFT RECOVERED — BACK TO THE BRIDGE': 'AVIÓN RECUPERADO — DE VUELTA AL PUENTE', 'rib_NO HELICOPTER ON THIS HULL': 'ESTE CASCO NO LLEVA HELICÓPTERO', 'rib_ALREADY PILOTING — Z TO RETURN FIRST': 'YA ESTÁS PILOTANDO — Z PARA VOLVER PRIMERO', 'rib_HELI AIRBORNE — YOU HAVE THE HELICOPTER · Z TO RETURN': 'HELI EN VUELO — TIENES EL HELICÓPTERO · Z PARA VOLVER', 'rib_HELI RETURNING TO PAD — BACK TO THE BRIDGE': 'HELI VOLVIENDO A LA PLATAFORMA — DE VUELTA AL PUENTE', 'rib_TAKEOFF — YOU HAVE THE AIRCRAFT · Z TO RETURN': 'DESPEGUE — TIENES EL AVIÓN · Z PARA VOLVER', 'rib_F-35 WING OF 5 AWAY — FORMATION ON YOUR LEAD': 'ALA DE 5 F-35 FUERA — FORMACIÓN SOBRE TU LÍDER', 'rib_F-35 PAIR AWAY': 'PAR DE F-35 FUERA', 'rib_PREVIOUS WING RECOVERED — NEW WING LAUNCHING': 'ALA ANTERIOR RECUPERADA — LANZANDO NUEVA ALA', 'rib_SHALLOW WATER — LAND CLUTTER CONCEALS YOU (CORVETTE ONLY)': 'AGUA SOMERA — EL ENTORNO TE OCULTA (SOLO CORBETAS)', 'rib_SHALLOWS BLOCKED — DRAFT TOO DEEP (CORVETTES ONLY)': 'BAJÍOS BLOQUEADOS — CALADO DEMASIADO PROFUNDO (SOLO CORBETAS)', 'rib_MOVE CLOSER TO AN ISLAND BEACH': 'ACÉRCATE A UNA PLAYA DE ISLA', 'rib_ISLAND GARRISON FULL': 'GUARNICIÓN DE ISLA COMPLETA', 'rib_ONLY LANDING SHIPS CARRY VEHICLES': 'SOLO LOS BUQUES DE DESEMBARCO LLEVAN VEHÍCULOS', 'rib_KRAKEN-09 HAS ENTERED THE BATTLESPACE': 'KRAKEN-09 HA ENTRADO EN EL ESPACIO DE BATALLA', 'rib_ENEMY INTERCEPTORS DETECTED': 'INTERCEPTORES ENEMIGOS DETECTADOS', 'rib_NO AIRCRAFT — FLAGSHIP IS NOT A CARRIER': 'SIN AVIONES — LA INSIGNIA NO ES PORTAAVIONES', 'rib_HELI REARMED — BACK ON STATION': 'HELI REARMADO — DE VUELTA EN POSICIÓN', 'rib_C-RAM INTERCEPT': 'INTERCEPCIÓN C-RAM', 'rib_PLANE SHOT DOWN': 'AVIÓN DERRIBADO', 'rib_HELI DOWN': 'HELI DERRIBADO', 'rib_ISLAND CAPTURED': 'ISLA CAPTURADA', 'rib_OBJECTIVE SECURED': 'OBJETIVO ASEGURADO', 'rib_TANK DESTROYED': 'TANQUE DESTRUIDO', 'rib_CONVOY EXTRACTED': 'CONVOY EXTRAÍDO',
+  msg_Ready: 'Listo', msg_Screening: 'Protegiendo', 'msg_Amphibious assault': 'Asalto anfibio', 'msg_Submerged — torpedo attack': 'Sumergido — ataque con torpedos', 'msg_Surfaced — missile launch': 'Emersión — lanzamiento de misiles', 'msg_Flight ops — standoff': 'Ops aéreas — distancia', 'msg_Laying smoke': 'Tendiendo humo', 'msg_Repair party': 'Equipo de reparación', 'msg_Evading torpedoes': 'Evadiendo torpedos', 'msg_Rescuing downed pilot': 'Rescatando piloto', 'msg_Securing intel cache': 'Asegurando cache de intel', 'msg_Fighting for the shallows': 'Combatiendo por los bajíos', 'msg_Shallows secured': 'Bajíos asegurados', msgClosing: 'Acercándose a', msgKiting: 'Alejándose de', msgBroadside: 'Costado contra'
+});
+Object.assign(I18N.fr, {
+  ship_0: 'Destroyer lourd', ship_1: 'Destroyer standard', ship_2: 'Corvette lourde', ship_3: 'Corvette ASM légère', ship_4: 'Cuirassé boss KRAKEN-09', ship_5: 'Ravitailleur Liberty', ship_6: 'Croiseur lourd', ship_7: 'Cuirassé rapide', ship_8: 'Sous-marin d’attaque', ship_9: 'Porte-avions d’escadre', ship_10: 'Croiseur léger', ship_11: 'Croiseur de bataille', ship_12: 'Croiseur lance-missiles', ship_13: 'Cuirassé dreadnought', ship_14: 'Navire de débarquement de chars', ship_15: 'Monitor côtier',
+  solo: 'SOLO', link: 'LIEN', mpSame: 'Les deux joueurs doivent utiliser la MÊME URL de relay. Sur le Wi-Fi domestique, utilisez la page LAN (http://<ip-hôte>:8931) et ws://<ip-hôte>:8790.',
+  ribFleetOrder: 'ORDRE DE FLOTTE', ribVlsReload: 'VLS EN RECHARGE ({s})', ribHydro: 'SONAR HYDRO ACTIF ({s})', ribLock: 'CIBLE VERROUILLÉE', ribSalvo: 'SALVE VLS', ribHeliSalvo: 'SALVE HÉLICO', ribCommissioned: '{n} COMMISSIONNÉ', ribSea: 'ÉTAT DE LA MER', ribSeaStorm: 'MER FORTE DÉGRADE TIR ET CAPTEURS', ribSeaSwell: 'DISPERSION DE TIR MODÉRÉE', ribSeaCalm: 'EAU CLAIRE, TIR STABLE', ribOpStart: '{n} — DÉBUT D’OPÉRATION',
+  'rib_SPAWN PROTECTION ACTIVE — 8 SECONDS': 'PROTECTION D’APPARITION ACTIVE — 8 SECONDES', 'rib_ALLIED REINFORCEMENTS ARRIVED': 'RENFORTS ALLIÉS ARRIVÉS', 'rib_C-RAM CIWS: ENGAGED': 'C-RAM CIWS : ENGAGÉ', 'rib_C-RAM CIWS: STANDBY': 'C-RAM CIWS : EN ATTENTE', 'rib_NO VLS BATTERY ON THIS CLASS': 'PAS DE VLS SUR CETTE CLASSE', 'rib_VLS TACTICAL LINK: ONLINE': 'LIAISON TACTIQUE VLS : EN LIGNE', 'rib_SMOKE GENERATOR ACTIVE': 'GÉNÉRATEUR DE FUMÉE ACTIF', 'rib_REPAIR PARTY ENGAGED': 'ÉQUIPE DE RÉPARATION ENGAGÉE', 'rib_NO VLS BATTERY EQUIPPED': 'AUCUNE BATTERIE VLS ÉQUIPÉE', 'rib_ENGINE BOOST OVERHEATED': 'BOOST MOTEUR SURCHAUFFÉ', 'rib_NOT ENOUGH CREDITS TO COMMISSION': 'CRÉDITS INSUFFISANTS POUR COMMISSIONNER', 'rib_FLAGSHIP SELECTION IS LOCKED DURING OPERATIONS': 'SÉLECTION DE L’AMIRAL VERROUILLÉE EN OPÉRATION', 'rib_HELI SHOT DOWN — BACK TO THE BRIDGE': 'HÉLICO ABATTU — RETOUR À LA PASSERELLE', 'rib_MANPADS LAUNCH — AIR TARGET ENGAGED': 'MANPADS LANCÉ — CIBLE AÉRIENNE ENGAGÉE', 'rib_SURFACE TO LAUNCH MISSILES': 'FAITES SURFACE POUR LANCER DES MISSILES', 'rib_ONLY SUBMARINES CAN DIVE': 'SEULS LES SOUS-MARINS PEUVENT PLONGER', 'rib_DIVING — STEALTH + TORPEDOES ONLY': 'PLONGÉE — FURTIVITÉ + TORPILLES SEULES', 'rib_SURFACING — MISSILES AVAILABLE': 'SURFACE — MISSILES DISPONIBLES', 'rib_RETURNING TO BRIDGE': 'RETOUR À LA PASSERELLE', 'rib_YOU HAVE THE AIRCRAFT': 'VOUS AVEZ L’AVION', 'rib_FLIGHT DECK RECOVERING': 'PONT D’ENVOL EN RÉCUPÉRATION', 'rib_AIRCRAFT LOST — BACK TO THE BRIDGE': 'AVION PERDU — RETOUR À LA PASSERELLE', 'rib_AIRCRAFT RECOVERED — BACK TO THE BRIDGE': 'AVION RÉCUPÉRÉ — RETOUR À LA PASSERELLE', 'rib_NO HELICOPTER ON THIS HULL': 'PAS D’HÉLICOPTÈRE SUR CETTE COQUE', 'rib_ALREADY PILOTING — Z TO RETURN FIRST': 'VOUS PILOTEZ DÉJÀ — Z POUR REVENIR D’ABORD', 'rib_HELI AIRBORNE — YOU HAVE THE HELICOPTER · Z TO RETURN': 'HÉLICO EN VOL — VOUS AVEZ L’HÉLICOPTÈRE · Z POUR REVENIR', 'rib_HELI RETURNING TO PAD — BACK TO THE BRIDGE': 'HÉLICO RETOUR À LA PLATEFORME — RETOUR À LA PASSERELLE', 'rib_TAKEOFF — YOU HAVE THE AIRCRAFT · Z TO RETURN': 'DÉCOLLAGE — VOUS AVEZ L’AVION · Z POUR REVENIR', 'rib_F-35 WING OF 5 AWAY — FORMATION ON YOUR LEAD': 'ESCOUDRILLE DE 5 F-35 EN VOL — FORMATION SUR VOTRE LEAD', 'rib_F-35 PAIR AWAY': 'PAIRE DE F-35 EN VOL', 'rib_PREVIOUS WING RECOVERED — NEW WING LAUNCHING': 'ESCOUDRILLE PRÉCÉDENTE RÉCUPÉRÉE — NOUVELLE ESCOUDRILLE EN VOL', 'rib_SHALLOW WATER — LAND CLUTTER CONCEALS YOU (CORVETTE ONLY)': 'EAU PEU PROFONDE — LE RELIEF VOUS CACHE (CORVETTES SEULES)', 'rib_SHALLOWS BLOCKED — DRAFT TOO DEEP (CORVETTES ONLY)': 'HAUTS-FONDS BLOQUÉS — TIRANT D’EAU TROP PROFOND (CORVETTES SEULES)', 'rib_MOVE CLOSER TO AN ISLAND BEACH': 'APPROCHEZ-VOUS D’UNE PLAGE D’ÎLE', 'rib_ISLAND GARRISON FULL': 'GARNISON DE L’ÎLE COMPLÈTE', 'rib_ONLY LANDING SHIPS CARRY VEHICLES': 'SEULS LES NAVIRES DE DÉBARQUEMENT PORTENT DES VÉHICULES', 'rib_KRAKEN-09 HAS ENTERED THE BATTLESPACE': 'KRAKEN-09 EST ENTRÉ DANS L’ESPACE DE BATAILLE', 'rib_ENEMY INTERCEPTORS DETECTED': 'INTERCEPTEURS ENNEMIS DÉTECTÉS', 'rib_NO AIRCRAFT — FLAGSHIP IS NOT A CARRIER': 'PAS D’AVIONS — L’AMIRAL N’EST PAS UN PORTE-AVIONS', 'rib_HELI REARMED — BACK ON STATION': 'HÉLICO RÉARMÉ — DE RETOUR EN POSTE', 'rib_C-RAM INTERCEPT': 'INTERCEPTION C-RAM', 'rib_PLANE SHOT DOWN': 'AVION ABATTU', 'rib_HELI DOWN': 'HÉLICO ABATTU', 'rib_ISLAND CAPTURED': 'ÎLE CAPTURÉE', 'rib_OBJECTIVE SECURED': 'OBJECTIF SÉCURISÉ', 'rib_TANK DESTROYED': 'CHAR DÉTRUIT', 'rib_CONVOY EXTRACTED': 'CONVOI EXTRAIT',
+  msg_Ready: 'Prêt', msg_Screening: 'Écran', 'msg_Amphibious assault': 'Assaut amphibie', 'msg_Submerged — torpedo attack': 'Immergé — attaque torpilles', 'msg_Surfaced — missile launch': 'Surface — lancement missiles', 'msg_Flight ops — standoff': 'Ops aériennes — distance', 'msg_Laying smoke': 'Pose de fumée', 'msg_Repair party': 'Équipe de réparation', 'msg_Evading torpedoes': 'Évite les torpilles', 'msg_Rescuing downed pilot': 'Sauvetage de pilote', 'msg_Securing intel cache': 'Sécurisation de cache', 'msg_Fighting for the shallows': 'Combat pour les hauts-fonds', 'msg_Shallows secured': 'Hauts-fonds sécurisés', msgClosing: 'Se rapproche de', msgKiting: 'S’éloigne de', msgBroadside: 'Bordée contre'
+});
+Object.assign(I18N.de, {
+  ship_0: 'Schwerer Zerstörer', ship_1: 'Standard-Zerstörer', ship_2: 'Schwere Korvette', ship_3: 'Leichte U-Jagd-Korvette', ship_4: 'KRAKEN-09 Boss-Schlachtschiff', ship_5: 'Liberty-Versorger', ship_6: 'Schwerer Kreuzer', ship_7: 'Schnelles Schlachtschiff', ship_8: 'Angriffs-U-Boot', ship_9: 'Flottenflugzeugträger', ship_10: 'Leichter Kreuzer', ship_11: 'Schlachtkreuzer', ship_12: 'Raketenkreuzer', ship_13: 'Dreadnought-Schlachtschiff', ship_14: 'Panzerlandungsschiff', ship_15: 'Küstenmonitor',
+  solo: 'SOLO', link: 'LINK', mpSame: 'Beide Spieler müssen DIESELBE Relay-URL nutzen. Im Heim-WLAN die LAN-Seite (http://<Host-IP>:8931) und ws://<Host-IP>:8790 verwenden.',
+  ribFleetOrder: 'FLOTTENBEFEHL', ribVlsReload: 'VLS LÄDT NACH ({s})', ribHydro: 'HYDRO-SONAR AKTIV ({s})', ribLock: 'ZIEL ERFASST', ribSalvo: 'VLS-SALVE', ribHeliSalvo: 'HELI-SALVE', ribCommissioned: '{n} GEMUSTERT', ribSea: 'SEEGANG', ribSeaStorm: 'RAUE SEE BEEINTRÄCHTIGT GESCHÜTZE & SENSOREN', ribSeaSwell: 'MÄSSIGE GESCHÜTZSTREUUNG', ribSeaCalm: 'KLARES WASSER, RUHIGE GESCHÜTZE', ribOpStart: '{n} — OPERATIONSBEGINN',
+  'rib_SPAWN PROTECTION ACTIVE — 8 SECONDS': 'SPAWNSCHUTZ AKTIV — 8 SEKUNDEN', 'rib_ALLIED REINFORCEMENTS ARRIVED': 'ALLIIERTE VERSTÄRKUNG EINGETROFFEN', 'rib_C-RAM CIWS: ENGAGED': 'C-RAM CIWS: AKTIV', 'rib_C-RAM CIWS: STANDBY': 'C-RAM CIWS: BEREITSCHAFT', 'rib_NO VLS BATTERY ON THIS CLASS': 'KEINE VLS-BATTERIE AUF DIESER KLASSE', 'rib_VLS TACTICAL LINK: ONLINE': 'VLS-TAKTIKLINK: ONLINE', 'rib_SMOKE GENERATOR ACTIVE': 'RAUCHGENERATOR AKTIV', 'rib_REPAIR PARTY ENGAGED': 'REPARATURTRUPP AKTIV', 'rib_NO VLS BATTERY EQUIPPED': 'KEINE VLS-BATTERIE AUSGERÜSTET', 'rib_ENGINE BOOST OVERHEATED': 'MOTOR-BOOST ÜBERHITZT', 'rib_NOT ENOUGH CREDITS TO COMMISSION': 'NICHT GENUG CREDITS ZUM MUSTERN', 'rib_FLAGSHIP SELECTION IS LOCKED DURING OPERATIONS': 'FLAGGSCHIFFWAHL IM EINSATZ GESPERRT', 'rib_HELI SHOT DOWN — BACK TO THE BRIDGE': 'HELI ABGESCHOSSEN — ZURÜCK ZUR BRÜCKE', 'rib_MANPADS LAUNCH — AIR TARGET ENGAGED': 'MANPADS START — LUFTZIEL BEKÄMPFT', 'rib_SURFACE TO LAUNCH MISSILES': 'AUFTAUCHEN ZUM RAKETENSTART', 'rib_ONLY SUBMARINES CAN DIVE': 'NUR U-BOOTE KÖNNEN TAUCHEN', 'rib_DIVING — STEALTH + TORPEDOES ONLY': 'GETAUCHT — TARNUNG + NUR TORPEDOS', 'rib_SURFACING — MISSILES AVAILABLE': 'AUFGETAUCHT — RAKETEN VERFÜGBAR', 'rib_RETURNING TO BRIDGE': 'ZURÜCK ZUR BRÜCKE', 'rib_YOU HAVE THE AIRCRAFT': 'DU HAST DAS FLUGZEUG', 'rib_FLIGHT DECK RECOVERING': 'FLUGDECK ERHOLT SICH', 'rib_AIRCRAFT LOST — BACK TO THE BRIDGE': 'FLUGZEUG VERLOREN — ZURÜCK ZUR BRÜCKE', 'rib_AIRCRAFT RECOVERED — BACK TO THE BRIDGE': 'FLUGZEUG GEBORGEN — ZURÜCK ZUR BRÜCKE', 'rib_NO HELICOPTER ON THIS HULL': 'KEIN HELIKOPTER AUF DIESEM RUMPF', 'rib_ALREADY PILOTING — Z TO RETURN FIRST': 'DU PILOTIERST BEREITS — Z ZUERST ZURÜCK', 'rib_HELI AIRBORNE — YOU HAVE THE HELICOPTER · Z TO RETURN': 'HELI IN DER LUFT — DU HAST DEN HELIKOPTER · Z ZURÜCK', 'rib_HELI RETURNING TO PAD — BACK TO THE BRIDGE': 'HELI ZURÜCK ZUM PAD — ZURÜCK ZUR BRÜCKE', 'rib_TAKEOFF — YOU HAVE THE AIRCRAFT · Z TO RETURN': 'START — DU HAST DAS FLUGZEUG · Z ZURÜCK', 'rib_F-35 WING OF 5 AWAY — FORMATION ON YOUR LEAD': '5ER-F-35-GESCHWADER IN DER LUFT — FORMATION AUF DEINEM LEAD', 'rib_F-35 PAIR AWAY': 'F-35-PAAR IN DER LUFT', 'rib_PREVIOUS WING RECOVERED — NEW WING LAUNCHING': 'VORHERIGES GESCHWADER GEBORGEN — NEUES GESCHWADER STARTET', 'rib_SHALLOW WATER — LAND CLUTTER CONCEALS YOU (CORVETTE ONLY)': 'FLACHWASSER — LANDKULISSE TARNT DICH (NUR KORVETTEN)', 'rib_SHALLOWS BLOCKED — DRAFT TOO DEEP (CORVETTES ONLY)': 'UNTIEFEN GESPERRT — TIEFGANG ZU TIEF (NUR KORVETTEN)', 'rib_MOVE CLOSER TO AN ISLAND BEACH': 'NÄHERE DICH EINEM INSELSTRAND', 'rib_ISLAND GARRISON FULL': 'INSELGARNISON VOLL', 'rib_ONLY LANDING SHIPS CARRY VEHICLES': 'NUR LANDUNGSSCHIFFE TRAGEN FAHRZEUGE', 'rib_KRAKEN-09 HAS ENTERED THE BATTLESPACE': 'KRAKEN-09 IST IN DEN KAMPFRAUM EINGETRETEN', 'rib_ENEMY INTERCEPTORS DETECTED': 'FEINDLICHE ABFÄNGER ENTDECKT', 'rib_NO AIRCRAFT — FLAGSHIP IS NOT A CARRIER': 'KEINE FLUGZEUGE — FLAGGSCHIFF IST KEIN TRÄGER', 'rib_HELI REARMED — BACK ON STATION': 'HELI NEU BEWAFFNET — ZURÜCK AUF POSITION', 'rib_C-RAM INTERCEPT': 'C-RAM-ABFANG', 'rib_PLANE SHOT DOWN': 'FLUGZEUG ABGESCHOSSEN', 'rib_HELI DOWN': 'HELI ABGESCHOSSEN', 'rib_ISLAND CAPTURED': 'INSEL EROBERT', 'rib_OBJECTIVE SECURED': 'ZIEL GESICHERT', 'rib_TANK DESTROYED': 'PANZER ZERSTÖRT', 'rib_CONVOY EXTRACTED': 'KONVOI EXTRAHIERT',
+  msg_Ready: 'Bereit', msg_Screening: 'Schirm', 'msg_Amphibious assault': 'Amphibischer Angriff', 'msg_Submerged — torpedo attack': 'Getaucht — Torpedoangriff', 'msg_Surfaced — missile launch': 'Aufgetaucht — Raketenstart', 'msg_Flight ops — standoff': 'Flugbetrieb — Distanz', 'msg_Laying smoke': 'Rauch legen', 'msg_Repair party': 'Reparaturtrupp', 'msg_Evading torpedoes': 'Weicht Torpedos aus', 'msg_Rescuing downed pilot': 'Bergt Piloten', 'msg_Securing intel cache': 'Sichert Intel-Cache', 'msg_Fighting for the shallows': 'Kämpft um die Untiefen', 'msg_Shallows secured': 'Untiefen gesichert', msgClosing: 'Nähert sich', msgKiting: 'Weicht aus vor', msgBroadside: 'Breitseite gegen'
+});
+Object.assign(I18N.zh, {
+  ship_0: '重型驱逐舰', ship_1: '标准驱逐舰', ship_2: '重型护卫舰', ship_3: '轻型反潜护卫舰', ship_4: 'KRAKEN-09 旗舰战列舰', ship_5: '自由轮补给舰', ship_6: '重巡洋舰', ship_7: '快速战列舰', ship_8: '攻击核潜艇', ship_9: '舰队航母', ship_10: '轻巡洋舰', ship_11: '战列巡洋舰', ship_12: '导弹巡洋舰', ship_13: '无畏战列舰', ship_14: '坦克登陆舰', ship_15: '沿海浅水重炮舰',
+  solo: '单人', link: '联机', mpSame: '两名玩家必须使用相同的中继URL。家庭Wi-Fi下请用局域网页面 (http://<主机IP>:8931) 和 ws://<主机IP>:8790。',
+  ribFleetOrder: '舰队命令', ribVlsReload: '垂发装填中 ({s})', ribHydro: '水声搜索开启 ({s})', ribLock: '目标已锁定', ribSalvo: '垂发齐射', ribHeliSalvo: '直升机齐射', ribCommissioned: '{n} 已服役', ribSea: '海况', ribSeaStorm: '恶劣海况降低炮术与传感器', ribSeaSwell: '中等炮术散布', ribSeaCalm: '水面平静，火炮稳定', ribOpStart: '{n} — 行动开始',
+  'rib_SPAWN PROTECTION ACTIVE — 8 SECONDS': '出生保护生效 — 8秒', 'rib_ALLIED REINFORCEMENTS ARRIVED': '友军增援抵达', 'rib_C-RAM CIWS: ENGAGED': '近防系统：开启', 'rib_C-RAM CIWS: STANDBY': '近防系统：待机', 'rib_NO VLS BATTERY ON THIS CLASS': '该舰级无垂发', 'rib_VLS TACTICAL LINK: ONLINE': '垂发战术链路：在线', 'rib_SMOKE GENERATOR ACTIVE': '烟幕发生器开启', 'rib_REPAIR PARTY ENGAGED': '维修队启动', 'rib_NO VLS BATTERY EQUIPPED': '未装备垂发', 'rib_ENGINE BOOST OVERHEATED': '引擎加力过热', 'rib_NOT ENOUGH CREDITS TO COMMISSION': '信用点不足，无法服役', 'rib_FLAGSHIP SELECTION IS LOCKED DURING OPERATIONS': '行动中锁定旗舰选择', 'rib_HELI SHOT DOWN — BACK TO THE BRIDGE': '直升机被击落 — 返回舰桥', 'rib_MANPADS LAUNCH — AIR TARGET ENGAGED': '单兵防空发射 — 攻击空中目标', 'rib_SURFACE TO LAUNCH MISSILES': '上浮后才能发射导弹', 'rib_ONLY SUBMARINES CAN DIVE': '只有潜艇可以下潜', 'rib_DIVING — STEALTH + TORPEDOES ONLY': '下潜 — 隐蔽 + 仅鱼雷', 'rib_SURFACING — MISSILES AVAILABLE': '上浮 — 导弹可用', 'rib_RETURNING TO BRIDGE': '返回舰桥', 'rib_YOU HAVE THE AIRCRAFT': '你已接管飞机', 'rib_FLIGHT DECK RECOVERING': '飞行甲板回收中', 'rib_AIRCRAFT LOST — BACK TO THE BRIDGE': '飞机损失 — 返回舰桥', 'rib_AIRCRAFT RECOVERED — BACK TO THE BRIDGE': '飞机已回收 — 返回舰桥', 'rib_NO HELICOPTER ON THIS HULL': '该舰体无直升机', 'rib_ALREADY PILOTING — Z TO RETURN FIRST': '已在驾驶 — 先按Z返回', 'rib_HELI AIRBORNE — YOU HAVE THE HELICOPTER · Z TO RETURN': '直升机升空 — 你已接管直升机 · Z返回', 'rib_HELI RETURNING TO PAD — BACK TO THE BRIDGE': '直升机返回平台 — 返回舰桥', 'rib_TAKEOFF — YOU HAVE THE AIRCRAFT · Z TO RETURN': '起飞 — 你已接管飞机 · Z返回', 'rib_F-35 WING OF 5 AWAY — FORMATION ON YOUR LEAD': '5架F-35编队升空 — 跟随你的长机', 'rib_F-35 PAIR AWAY': 'F-35双机升空', 'rib_PREVIOUS WING RECOVERED — NEW WING LAUNCHING': '上一编队已回收 — 新编队升空', 'rib_SHALLOW WATER — LAND CLUTTER CONCEALS YOU (CORVETTE ONLY)': '浅水 — 陆地杂波掩护你（仅护卫舰）', 'rib_SHALLOWS BLOCKED — DRAFT TOO DEEP (CORVETTES ONLY)': '浅滩受阻 — 吃水过深（仅护卫舰）', 'rib_MOVE CLOSER TO AN ISLAND BEACH': '靠近岛屿滩头', 'rib_ISLAND GARRISON FULL': '岛屿驻军已满', 'rib_ONLY LANDING SHIPS CARRY VEHICLES': '只有登陆舰携带车辆', 'rib_KRAKEN-09 HAS ENTERED THE BATTLESPACE': 'KRAKEN-09 已进入战场', 'rib_ENEMY INTERCEPTORS DETECTED': '发现敌方拦截舰', 'rib_NO AIRCRAFT — FLAGSHIP IS NOT A CARRIER': '无舰载机 — 旗舰不是航母', 'rib_HELI REARMED — BACK ON STATION': '直升机重新挂弹 — 回到阵位', 'rib_C-RAM INTERCEPT': '近防拦截', 'rib_PLANE SHOT DOWN': '飞机被击落', 'rib_HELI DOWN': '直升机被击落', 'rib_ISLAND CAPTURED': '岛屿已占领', 'rib_OBJECTIVE SECURED': '目标已夺取', 'rib_TANK DESTROYED': '坦克被摧毁', 'rib_CONVOY EXTRACTED': '船队已撤离',
+  msg_Ready: '就绪', msg_Screening: '掩护中', 'msg_Amphibious assault': '两栖突击', 'msg_Submerged — torpedo attack': '潜航 — 鱼雷攻击', 'msg_Surfaced — missile launch': '水面 — 导弹发射', 'msg_Flight ops — standoff': '航空作业 — 防区外', 'msg_Laying smoke': '施放烟幕', 'msg_Repair party': '维修队', 'msg_Evading torpedoes': '规避鱼雷', 'msg_Rescuing downed pilot': '营救落水飞行员', 'msg_Securing intel cache': '夺取情报缓存', 'msg_Fighting for the shallows': '争夺浅滩', 'msg_Shallows secured': '浅滩已夺取', msgClosing: '接近', msgKiting: '风筝', msgBroadside: '舷侧对'
+});
+function trShip(idx) { const k = 'ship_' + idx; const v = tr(k); return v === k ? SHIPS[idx].name : v; }
+function trMsg(m) {
+  if (!m) return m;
+  if (['screen', 'attack', 'hold', 'regroup'].includes(m)) return tr('order' + m[0].toUpperCase() + m.slice(1));
+  const k = 'msg_' + m; const v = tr(k);
+  if (v !== k) return v;
+  let mm;
+  if ((mm = m.match(/^Closing (.+)$/))) return tr('msgClosing') + ' ' + mm[1];
+  if ((mm = m.match(/^Kiting (.+)$/))) return tr('msgKiting') + ' ' + mm[1];
+  if ((mm = m.match(/^Broadside (.+)$/))) return tr('msgBroadside') + ' ' + mm[1];
+  return m;
+}
+function trRibbon(t) {
+  const k = 'rib_' + t; const v = tr(k);
+  if (v !== k) return v;
+  let m;
+  if ((m = t.match(/^FLEET ORDER: (\w+)$/))) return tr('ribFleetOrder') + ': ' + tr('order' + m[1][0] + m[1].slice(1).toLowerCase());
+  if ((m = t.match(/^VLS RELOADING \((.+)\)$/))) return trObj('ribVlsReload', { s: m[1] });
+  if ((m = t.match(/^HYDRO SONAR ACTIVE \((.+)\)$/))) return trObj('ribHydro', { s: m[1] });
+  if ((m = t.match(/^TARGET LOCKED: (.+)$/))) return tr('ribLock') + ': ' + m[1];
+  if ((m = t.match(/^VLS SALVO -> (.+)$/))) return tr('ribSalvo') + ' -> ' + m[1];
+  if ((m = t.match(/^HELI SALVO -> (.+)$/))) return tr('ribHeliSalvo') + ' -> ' + m[1];
+  if ((m = t.match(/^(.+) \+(\d+)$/))) { const lk = 'rib_' + m[1]; const lv = tr(lk); return (lv === lk ? m[1] : lv) + ' +' + m[2]; }
+  return t;
+}
 function trReason(r) { const k = 'reason_' + r; const v = tr(k); return v === k ? r : v; }
 function trClass(c) { return tr('class_' + c); }
 let lang = 'en';
@@ -4499,7 +4559,7 @@ function buyShip(idx) {
   renderShips();
   renderShop();
   renderMenu();
-  pushRibbon(`${ship.name.toUpperCase()} COMMISSIONED`);
+  pushRibbon(trObj('ribCommissioned', { n: trShip(idx).toUpperCase() }));
 }
 function renderShips() {
   el('ship-grid').innerHTML = MENU_SHIP_ORDER.map(idx => {
@@ -4508,7 +4568,7 @@ function renderShips() {
     return `
     <div class="ship-card ${selectedShipIdx === idx ? 'selected' : ''} ${unlocked ? '' : 'locked'}" onclick="${unlocked ? `selectPlayerShip(${idx})` : `buyShip(${idx})`}">
       <img class="ship-thumb" src="${shipPortrait(idx)}" alt="${esc(ship.name)}">
-      <div class="card-title"><span>${esc(ship.name)}</span><span class="card-tag">${unlocked ? esc(ship.shortName) : tr('locked')}</span></div>
+      <div class="card-title"><span>${esc(trShip(idx))}</span><span class="card-tag">${unlocked ? esc(ship.shortName) : tr('locked')}</span></div>
       <div class="card-stats">
         <span>${CLASS_ICON[ship.hullClass] || ''} ${esc(trClass(ship.hullClass))}</span><span>${tr('statHull')} ${ship.maxHp}</span><span>${tr('statArmor')} ${ship.armor}</span><span>${tr('statSpeed')} ${(ship.maxSpeed * 10.5).toFixed(0)} kts</span>
         <span>${ship.aircraft ? `${tr('statAir')} ${ship.aircraft.count}` : `${tr('statGuns')} ${ship.turrets.length}`}</span><span>${ship.vls ? tr('statVls') : tr('statNoVls')}</span><span>${ship.torps.length ? tr('statTorps') : tr('statNoTorps')}</span>
@@ -4525,9 +4585,9 @@ function renderBriefing() {
     <div class="card-title"><span>${esc(trMode(currentMode, 'name'))}</span><span class="card-tag">${esc(tr(difficultyKey))} · ${esc(tr(seaKey))}</span></div>
     <p class="card-desc">${esc(trMode(currentMode, 'desc'))}</p>
     <div class="card-stats">
-      <span>${tr('flagship')}: ${esc(ship.name)}</span>
-      <span>Hull ${Math.round(ship.maxHp * playerUpgradeMult('hull'))}</span>
-      <span>VLS ${4 + (upg.vls || 0)}x</span>
+      <span>${tr('flagship')}: ${esc(trShip(selectedShipIdx))}</span>
+      <span>${tr('statHull')} ${Math.round(ship.maxHp * playerUpgradeMult('hull'))}</span>
+      <span>${tr('statVls')} ${4 + (upg.vls || 0)}x</span>
       <span>${trObj('repairCharges', { n: 3 + (upg.damage || 0) })}</span>
     </div>
     <p class="card-desc" style="margin-top:10px">${currentMode === 'raid' ? tr('raidNote') : tr('screenNote')}</p>`;
@@ -4557,7 +4617,7 @@ function renderShop() {
     return `
       <div class="upgrade-card">
         <img class="ship-thumb" src="${shipPortrait(idx)}" alt="${esc(ship.name)}">
-        <div class="card-title"><span>${CLASS_ICON[ship.hullClass] || ''} ${esc(ship.name)}</span><span class="card-tag">${esc(trClass(ship.hullClass))}</span></div>
+        <div class="card-title"><span>${CLASS_ICON[ship.hullClass] || ''} ${esc(trShip(idx))}</span><span class="card-tag">${esc(trClass(ship.hullClass))}</span></div>
         <div class="card-desc">${esc(ship.shortName)} · ${tr('statHull')} ${ship.maxHp} · ${tr('statArmor')} ${ship.armor} · ${(ship.maxSpeed * 10.5).toFixed(0)} kts${ship.aircraft ? tr('traitAir') : ''}${ship.hullClass === 'submarine' ? tr('traitSub') : ''}${ship.hullClass === 'corvette' ? tr('traitCorv') : ''}</div>
         <button class="upgrade-buy" onclick="buyShip(${idx})" ${unlocked || !affordable ? 'disabled' : ''}>
           ${unlocked ? tr('commissioned') : trObj('commission', { n: ship.unlockCost })}
@@ -4743,7 +4803,7 @@ function setFleetOrder(order) {
   units.filter(u => u.team === 'ally' && !u.isPlayer && u.ai).forEach(u => { u.ai.order = order; u.ai.nextThink = 0; });
 }
 function updateShipButtonsUI(idx) {
-  el('ship-name').textContent = SHIPS[idx].name;
+  el('ship-name').textContent = trShip(idx);
   const labels = { 2: '[1] Heavy CV', 3: '[2] ASW CV', 0: '[3] Heavy DD', 1: '[4] Destroyer' };
   document.querySelectorAll('.ship-btns button').forEach(btn => {
     const key = Number(btn.id.split('-')[1]);
@@ -6030,7 +6090,7 @@ function startMission(idx = selectedShipIdx) {
   lockedTarget = null; wave = 1; score = 0; totalKills = 0;
   simTime = 0; missionElapsed = 0; spawnProtectionUntil = 8000; missionCredits = 0; commandIntegrity = 100; extractedCount = 0; escortReinforceTimer = 0;
   pushRibbon('SPAWN PROTECTION ACTIVE — 8 SECONDS');
-  pushRibbon(`SEA STATE: ${SEA_STATES[seaKey].name.toUpperCase()}${seaKey === 'storm' ? ' — ROUGH SEAS DEGRADE GUNNERY & SENSORS' : seaKey === 'swell' ? ' — MODERATE GUNNERY DISPERSION' : ' — CLEAR WATER, STEADY GUNS'}`);
+  pushRibbon(`${tr('ribSea')}: ${tr(seaKey).toUpperCase()} — ${seaKey === 'storm' ? tr('ribSeaStorm') : seaKey === 'swell' ? tr('ribSeaSwell') : tr('ribSeaCalm')}`);
   missionEnded = false; unitIdSeq = 1; lastCoord = 0;
   teamFocus = { ally: null, enemy: null }; cloudAdvice = { ally: null, enemy: null };
   aiLog = []; aiCooldown = { ally: 0, enemy: 0 }; pendingAI.clear(); aircraft = []; launchQueue = []; playerPlane = null; piloting = false; pilotingMode = 'plane'; explosions = []; flashes = []; shakeUntil = 0; pilotCooldownUntil = 0;
@@ -6130,7 +6190,7 @@ function startMission(idx = selectedShipIdx) {
   setFleetOrder(fleetOrder);
   renderAILog();
   updateHUD();
-  pushRibbon(`${MODES[currentMode].name.toUpperCase()} — OPERATION START`);
+  pushRibbon(trObj('ribOpStart', { n: trMode(currentMode, 'name').toUpperCase() }));
 }
 
 function updateTeamCoordination() {
@@ -6870,6 +6930,11 @@ function updateHUD() {
   const hpFill = el('hp-bar-fill');
   hpFill.style.width = hpPct + '%';
   hpFill.style.background = hpPct > 50 ? 'linear-gradient(90deg,#22c55e,#4ade80)' : (hpPct > 25 ? '#facc15' : '#ef4444');
+  const badge = el('link-badge');
+  if (badge) {
+    badge.textContent = net.role ? `${tr('link')} ${net.room || ''}` : tr('solo');
+    badge.style.color = net.role ? '#4ade80' : '#94a3b8';
+  }
   el('spd-val').textContent = `${(Math.abs(playerUnit.speed) * 10.5).toFixed(1)} kts`;
   const spotEl = el('spot-val');
   if (now < consumables.hydro.activeUntil) { spotEl.textContent = tr('hydroActive'); spotEl.style.color = '#2dd4bf'; }
@@ -6970,7 +7035,7 @@ function updateHUD() {
   }
   const allies = units.filter(u => u.team === 'ally' && !u.isPlayer && u.hp > 0);
   el('ally-list').innerHTML = allies.map(u => `
-    <div class="ally-row"><span>${esc(u.spec.shortName)}</span><span class="ally-order">${esc(u.ai.message || u.ai.order)}</span><span class="ally-hp">${Math.round(u.hp / u.maxHp * 100)}%</span></div>`).join('') || `<div class="ally-row"><span>${tr('noEscorts')}</span></div>`;
+    <div class="ally-row"><span>${esc(u.spec.shortName)}</span><span class="ally-order">${esc(trMsg(u.ai.message || u.ai.order))}</span><span class="ally-hp">${Math.round(u.hp / u.maxHp * 100)}%</span></div>`).join('') || `<div class="ally-row"><span>${tr('noEscorts')}</span></div>`;
   const fbOrder = ['destroyer', 'cruiser', 'battleship', 'carrier', 'submarine', 'landing', 'monitor', 'corvette', 'merchant'];
   const fbChip = team => fbOrder.map(c => {
     const alive = units.filter(u => u.team === team && u.hp > 0 && u.spec.hullClass === c).length;
@@ -7546,6 +7611,7 @@ function mpHost() {
 }
 function mpJoin() {
   const code = el('mp-code').value.trim();
+  net.room = code;
   net.lastMp = { fn: 'join', code };
   mpConnect(ws => ws.send(JSON.stringify({ type: 'join', code })));
 }
