@@ -810,7 +810,7 @@
           <h2 data-i18n="mpTitle">Multiplayer</h2>
           <div class="ai-note"><span data-i18n="mpNote">Host runs the simulation; a friend joins with the room code and controls a second flagship. Co-op vs AI, or versus. Start the relay first:</span> <code>npm install &amp;&amp; npm run multiplayer</code>.</div>
           <div class="form-row" style="margin-top:0">
-            <div class="field"><label for="mp-url" data-i18n="relayUrl">Relay URL</label><input id="mp-url" value="ws://127.0.0.1:8789"></div>
+            <div class="field"><label for="mp-url" data-i18n="relayUrl">Relay URL</label><input id="mp-url" value="ws://127.0.0.1:8790"></div>
             <div class="field"><label for="mp-mode" data-i18n="mpMode">Mode</label><select id="mp-mode"><option value="coop" data-i18n="coop">Co-op vs AI</option><option value="versus" data-i18n="versus">Versus</option></select></div>
           </div>
           <div class="menu-actions">
@@ -4258,6 +4258,10 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = tr(node.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(node => { node.placeholder = tr(node.getAttribute('data-i18n-ph')); });
   const mb = el('mute-btn'); if (mb) mb.textContent = isMuted ? tr('sfxOff') : tr('sfxOn');
+  if (net.role === 'host') mpStatus(tr('hostingWait'), 'ok');
+  else if (net.role === 'join') mpStatus(tr('inGameJoiner'), 'ok');
+  else if (net.ws && net.ws.readyState !== 1) mpStatus(`${tr('disconnected')} — ${el('mp-url').value}`, 'err');
+  else mpStatus(tr('notConnected'));
   const sel = el('lang-select'); if (sel) sel.value = lang;
   renderMenu(); renderModes(); renderShips(); renderBriefing(); renderShop();
   if (gameState === 'playing' || gameState === 'paused') updateHUD();
@@ -7513,8 +7517,11 @@ function mpStatus(text, cls) {
   if (n) { n.textContent = text; n.className = 'provider-status ' + (cls || ''); }
 }
 function mpSend(obj) { if (net.ws && net.ws.readyState === 1) net.ws.send(JSON.stringify(obj)); }
-function mpConnect(onOpen, retried) {
-  const url = el('mp-url').value || 'ws://127.0.0.1:8789';
+function mpConnect(onOpen, tried) {
+  tried = tried || [];
+  const url = el('mp-url').value || 'ws://127.0.0.1:8790';
+  const port = (url.match(/:(\d+)$/) || [])[1] || '';
+  if (port) tried.push(port);
   if (location.protocol === 'https:' && url.startsWith('ws://')) mpStatus(tr('httpsWarn'), 'err');
   if (net.ws) { net.ws.onclose = null; net.ws.onerror = null; net.ws.close(); }
   const ws = new WebSocket(url);
@@ -7523,9 +7530,10 @@ function mpConnect(onOpen, retried) {
   ws.onmessage = e => mpMessage(JSON.parse(e.data));
   const fail = msg => {
     net.role = null;
-    if (!retried && url.includes(':8788')) {
-      el('mp-url').value = url.replace(':8788', ':8789');
-      mpConnect(onOpen, true);
+    const next = ['8790', '8789', '8788'].find(p => !tried.includes(p));
+    if (next && /:\d+$/.test(url)) {
+      el('mp-url').value = url.replace(/:\d+$/, ':' + next);
+      mpConnect(onOpen, tried);
     } else mpStatus(msg, 'err');
   };
   ws.onclose = () => fail(`${tr('disconnected')} — ${url}`);
