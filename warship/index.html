@@ -6932,8 +6932,18 @@ function updateHUD() {
   hpFill.style.background = hpPct > 50 ? 'linear-gradient(90deg,#22c55e,#4ade80)' : (hpPct > 25 ? '#facc15' : '#ef4444');
   const badge = el('link-badge');
   if (badge) {
-    badge.textContent = net.role ? `${tr('link')} ${net.room || ''}` : tr('solo');
-    badge.style.color = net.role ? '#4ade80' : '#94a3b8';
+    if (net.role === 'join') {
+      const age = Math.round(performance.now() - net.lastSnapAt);
+      badge.textContent = `${tr('link')} ${net.room || ''} · ${age}ms`;
+      badge.style.color = age > 1000 ? '#f87171' : '#4ade80';
+    } else if (net.role === 'host') {
+      const age = net.lastInputMsg ? Math.round(performance.now() - net.lastInputMsg) : -1;
+      badge.textContent = `${tr('link')} ${net.room || ''} · ${age >= 0 ? age + 'ms' : '—'}`;
+      badge.style.color = age > 1000 ? '#f87171' : '#4ade80';
+    } else {
+      badge.textContent = tr('solo');
+      badge.style.color = '#94a3b8';
+    }
   }
   el('spd-val').textContent = `${(Math.abs(playerUnit.speed) * 10.5).toFixed(1)} kts`;
   const spotEl = el('spot-val');
@@ -7548,6 +7558,7 @@ function loop(timestamp) {
   requestAnimationFrame(loop);
   const delta = Math.min(100, timestamp - lastFrame);
   lastFrame = timestamp;
+  if (net.role === 'join') joinerFrame();
   const cameraFocus = piloting ? (playerPlane || (pilotingMode === 'heli' && playerUnit && playerUnit.heli) || playerUnit) : playerUnit;
   if (cameraFocus) {
     camera.x = clamp(cameraFocus.x - canvas.width / 2, 0, Math.max(0, WORLD_W - canvas.width));
@@ -7566,7 +7577,7 @@ function loop(timestamp) {
     }
   } else accumulator = 0;
   draw();
-  if (net.role === 'host' && gameState === 'playing' && timestamp - net.lastState > 100) {
+  if (net.role === 'host' && gameState === 'playing' && timestamp - net.lastState > 50) {
     net.lastState = timestamp;
     mpSend({ type: 'state', snap: makeSnapshot() });
   }
@@ -7576,7 +7587,7 @@ function loop(timestamp) {
     net.deployEdge = false;
   }
 }
-let net = { ws: null, role: null, room: null, myId: null, remoteId: null, mode: 'coop', remoteInput: null, lastState: 0, lastInput: 0, deployEdge: false };
+let net = { ws: null, role: null, room: null, myId: null, remoteId: null, mode: 'coop', remoteInput: null, lastState: 0, lastInput: 0, deployEdge: false, snapPrev: null, snapCurr: null, snapPrevAt: 0, snapCurrAt: 0, lastSnapAt: 0, lastInputMsg: 0, pred: null };
 function mpStatus(text, cls) {
   const n = el('mp-status');
   if (n) { n.textContent = text; n.className = 'provider-status ' + (cls || ''); }
@@ -7649,7 +7660,7 @@ function mpMessage(m) {
   } else if (m.type === 'state') {
     if (net.role === 'join') applySnapshot(m.snap);
   } else if (m.type === 'input') {
-    if (net.role === 'host') net.remoteInput = m.input;
+    if (net.role === 'host') { net.remoteInput = m.input; net.lastInputMsg = performance.now(); }
   } else if (m.type === 'joinerLeft') {
     net.remoteInput = null;
     const r = units.find(u => u.id === net.remoteId);
@@ -7675,18 +7686,77 @@ function applySnapshot(s) {
   simTime = s.t || 0;
   currentMode = s.mode; gameState = s.gameState; score = s.score; totalKills = s.totalKills; wave = s.wave;
   commandIntegrity = s.commandIntegrity; controlScore = s.controlScore; extractedCount = s.extractedCount; missionResultReason = s.reason;
-  units = s.units.map(u => ({ ...u, spec: SHIPS[u.specIdx], radius: SHIPS[u.specIdx].length * SCALE * 0.42, turretStates: u.turretAngles.map(a => ({ angle: a, lastFire: 0 })), cramStates: u.cramAngles.map(a => ({ angle: a, lastFire: 0 })), ai: { message: u.msg, order: 'screen', role: 'screen' } }));
   if (s.remoteId) net.myId = s.remoteId;
-  playerUnit = units.find(u => u.id === net.myId) || null;
+  const mapped = s.units.map(u => ({ ...u, spec: SHIPS[u.specIdx], radius: SHIPS[u.specIdx].length * SCALE * 0.42, turretStates: u.turretAngles.map(a => ({ angle: a, lastFire: 0 })), cramStates: u.cramAngles.map(a => ({ angle: a, lastFire: 0 })), ai: { message: u.msg, order: 'screen', role: 'screen' } }));
+  net.snapPrev = net.snapCurr; net.snapPrevAt = net.snapCurrAt;
+  net.snapCurr = mapped; net.snapCurrAt = performance.now(); net.lastSnapAt = net.snapCurrAt;
+  const own = mapped.find(u => u.id === net.myId);
+  if (own) {
+    if (!net.pred) net.pred = { x: own.x, y: own.y, angle: own.angle, speed: own.speed || 0, vx: 0, vy: 0 };
+    else {
+      const err = Math.hypot(net.pred.x - own.x, net.pred.y - own.y);
+      if (err > 140) { net.pred.x = own.x; net.pred.y = own.y; net.pred.angle = own.angle; net.pred.speed = own.speed || 0; net.pred.vx = 0; net.pred.vy = 0; }
+      else {
+        net.pred.x += (own.x - net.pred.x) * 0.35;
+        net.pred.y += (own.y - net.pred.y) * 0.35;
+        net.pred.angle += angleDiff(own.angle, net.pred.angle) * 0.35;
+        net.pred.speed += ((own.speed || 0) - net.pred.speed) * 0.35;
+      }
+    }
+  } else net.pred = null;
   projectiles = s.projectiles.map(p => ({ ...p }));
   groundUnits = s.ground.map(g => ({ ...g }));
   buildings = s.buildings.map(b => ({ ...b }));
   aircraft = s.aircraft.map(a => ({ ...a }));
   explosions = s.explosions.map(e => ({ ...e }));
   flashes = s.flashes.map(f => ({ ...f }));
+  joinerFrame(false);
   if (gameState === 'ended') showBattleEndOverlay(/captured|eliminated|repelled|reached|Control points/i.test(s.reason || ''), s.reason);
   else if (gameState !== 'playing') mpStatus(tr('waitingDeploy'), 'ok');
   updateHUD();
+}
+function joinerFrame(predict = true) {
+  if (!net.snapCurr) return;
+  const now = performance.now();
+  const renderAt = now - 100;
+  const prev = net.snapPrev, curr = net.snapCurr;
+  const span = Math.max(1, net.snapCurrAt - net.snapPrevAt);
+  const alpha = prev ? clamp((renderAt - net.snapPrevAt) / span, 0, 1) : 1;
+  units = curr.map(c => {
+    const p = prev && prev.find(q => q.id === c.id);
+    const u = { ...c };
+    if (p) {
+      u.x = p.x + (c.x - p.x) * alpha;
+      u.y = p.y + (c.y - p.y) * alpha;
+      u.angle = p.angle + angleDiff(c.angle, p.angle) * alpha;
+    }
+    if (c.id === net.myId && net.pred) { u.x = net.pred.x; u.y = net.pred.y; u.angle = net.pred.angle; u.speed = net.pred.speed; }
+    return u;
+  });
+  playerUnit = units.find(u => u.id === net.myId) || null;
+  if (predict && playerUnit && net.pred && gameState === 'playing') predictOwn(playerUnit);
+}
+function predictOwn(u) {
+  const spec = u.spec, sea = SEA_STATES[seaKey];
+  const topSpeed = spec.maxSpeed * sea.speed * (u.submerged ? 0.65 : 1);
+  if (keys['w']) net.pred.speed = Math.min(net.pred.speed + spec.accel, topSpeed);
+  else if (keys['s']) net.pred.speed = Math.max(net.pred.speed - spec.accel, -topSpeed * 0.45);
+  else net.pred.speed *= 0.982;
+  const turnFactor = Math.min(1, Math.abs(net.pred.speed) / (topSpeed * 0.4) + 0.18);
+  const turn = spec.turnRate * sea.turn * turnFactor * (u.submerged ? 0.8 : 1);
+  if (keys['a']) net.pred.angle -= turn;
+  if (keys['d']) net.pred.angle += turn;
+  net.pred.vx += (Math.cos(net.pred.angle) * net.pred.speed - net.pred.vx) * 0.12;
+  net.pred.vy += (Math.sin(net.pred.angle) * net.pred.speed - net.pred.vy) * 0.12;
+  net.pred.x = clamp(net.pred.x + net.pred.vx, 70, WORLD_W - 70);
+  net.pred.y = clamp(net.pred.y + net.pred.vy, 70, WORLD_H - 70);
+  islands.forEach(isl => {
+    const dx = net.pred.x - isl.x, dy = net.pred.y - isl.y;
+    const d = Math.hypot(dx, dy);
+    const minD = spec.hullClass === 'corvette' ? isl.r + 10 : isl.r + SHELF_WIDTH;
+    if (d < minD && d > 0) { net.pred.x = isl.x + dx / d * minD; net.pred.y = isl.y + dy / d * minD; net.pred.speed *= 0.65; }
+  });
+  u.x = net.pred.x; u.y = net.pred.y; u.angle = net.pred.angle; u.speed = net.pred.speed;
 }
 function inputFor(u) {
   if (u.remote) return u.netInput || { keys: {}, mouseWorld: { x: u.x, y: u.y }, mouseDown: false, shellType: 'ap', deploy: false };
